@@ -79,6 +79,14 @@ canvas{display:block}
 #pular{position:absolute;z-index:2;right:clamp(1rem,3vw,1.5rem);bottom:clamp(1rem,3vw,1.5rem);padding:12px 18px;font:400 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#eadbb8;background:rgba(5,4,3,.18);border:1px solid rgba(234,219,184,.4);cursor:pointer;backdrop-filter:blur(8px);transition:background .3s,border-color .3s}
 #pular:hover{background:rgba(234,219,184,.12);border-color:rgba(234,219,184,.7)}
 #pular:focus-visible{outline:2px solid #eadbb8;outline-offset:4px}
+#intro-loading{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;pointer-events:none;color:#eadbb8;opacity:1;transition:opacity .55s var(--ease-soft)}
+#intro-loading.oculto{opacity:0}
+#intro-loading .intro-loading__name{font-family:var(--display);font-size:1.65rem;font-weight:500;letter-spacing:-.02em;line-height:1}
+#intro-loading .intro-loading__name sup{font-family:var(--body);font-size:.42em;font-weight:400;letter-spacing:0;vertical-align:super}
+#intro-loading .intro-loading__line{display:block;width:4.5rem;height:1px;background:rgba(234,219,184,.24);overflow:hidden}
+#intro-loading .intro-loading__line i{display:block;width:42%;height:100%;background:#eadbb8;animation:intro-loading-line 1.4s var(--ease-soft) infinite}
+#intro-loading .intro-loading__meta{font:400 9px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:rgba(234,219,184,.58)}
+@keyframes intro-loading-line{0%{transform:translateX(-120%)}100%{transform:translateX(320%)}}
 
 @media (max-width:560px){
   .brand-mark{width:27px;height:27px}
@@ -101,6 +109,7 @@ canvas{display:block}
   body.stage-hold .stage__bar i{animation:none;transform:scaleX(1)}
   main{transition:none}
   body.is-leaving main{transform:none;filter:none}
+  #intro-loading .intro-loading__line i{animation:none;transform:translateX(70%)}
 }
 </style>
 </head>
@@ -136,16 +145,18 @@ canvas{display:block}
     </span>
   </div>
 </main>
-<div id="intro"><div id="luz"></div><button id="pular" type="button">Pular abertura</button></div>
+<div id="intro"><div id="luz"></div><div id="intro-loading" aria-hidden="true"><span class="intro-loading__name">beckmann<sup>®</sup></span><span class="intro-loading__line"><i></i></span><span class="intro-loading__meta">preparando a abertura</span></div><button id="pular" type="button">Pular abertura</button></div>
 
 <script>
   (function () {
     const intro = document.getElementById('intro');
     const skip = document.getElementById('pular');
-    const KEY = 'beckmann-intro-v1';
+    const KEY = 'beckmann-intro-v2';
     const FADE_MS = 1200;
     const HOLD_MS = 3500;
-    const LEAVE_MS = matchMedia('(prefers-reduced-motion: reduce)').matches ? 160 : 600;
+    const forceMotion = new URLSearchParams(location.search).get('motion') === 'full';
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches && !forceMotion;
+    const LEAVE_MS = reduceMotion ? 160 : 600;
     let ended = false;
     let leaving = false;
 
@@ -176,21 +187,25 @@ canvas{display:block}
   })();
 </script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="vendor/three.min.js"></script>
 <script>
 const intro=document.getElementById('intro');
 const encerrar=window.beckmannEndIntro;
 
 (function(){
-if(!window.THREE||matchMedia('(prefers-reduced-motion: reduce)').matches)return encerrar();
+const forceMotion=new URLSearchParams(location.search).get('motion')==='full';
+if(!window.THREE||(matchMedia('(prefers-reduced-motion: reduce)').matches&&!forceMotion))return encerrar();
 const T=THREE;
+const loading=document.getElementById('intro-loading');
+let loadingOff=false;
+const isMobile=matchMedia('(max-width: 700px)').matches||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 let R;
-try{R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){return encerrar()}
-let pr=Math.min(devicePixelRatio,innerWidth<700?1.25:1.5),ema=16,nq=0;R.setPixelRatio(pr);
+try{R=new T.WebGLRenderer({antialias:!isMobile,powerPreference:'high-performance'})}catch(e){return encerrar()}
+let pr=Math.min(devicePixelRatio,isMobile?1:1.5),ema=16,nq=0;R.setPixelRatio(pr);
 R.outputEncoding=T.sRGBEncoding;
 R.toneMapping=T.ACESFilmicToneMapping;
 R.toneMappingExposure=.95;
-R.shadowMap.enabled=true;
+R.shadowMap.enabled=!isMobile;
 R.shadowMap.type=T.PCFSoftShadowMap;
 intro.prepend(R.domElement);
 
@@ -387,7 +402,7 @@ for(let i=0;i<5;i++){const a=i*1.2566,x=3.7+Math.cos(a)*.26,z=.85+Math.sin(a)*.2
 cena.add(new T.HemisphereLight('#e9e4dc','#3a332c',.06));
 const principal=new T.SpotLight('#ffedd2',6.5,14,.36,1,1.2);
 principal.position.set(0,5.2,2.4);principal.target.position.set(0,.9,0);
-principal.castShadow=true;principal.shadow.mapSize.set(1024,1024);principal.shadow.bias=-.0003;
+principal.castShadow=!isMobile;principal.shadow.mapSize.set(isMobile?512:1024,isMobile?512:1024);principal.shadow.bias=-.0003;
 cena.add(principal,principal.target);
 // facho visível, como um refletor de teatro
 const facho=new T.Mesh(new T.CylinderGeometry(.12,2.1,5.2,64,1,true),
@@ -419,7 +434,7 @@ const brilho=new T.Sprite(new T.SpriteMaterial({map:halo('#ffffff','rgba(255,226
 brilho.position.set(0,1.1,-.46);cena.add(brilho);
 
 // ---------- Reflexo no piso ----------
-const alvo=new T.WebGLRenderTarget(384,384);
+const alvo=new T.WebGLRenderTarget(isMobile?128:384,isMobile?128:384);
 const camR=new T.PerspectiveCamera();
 const reflexo=new T.Mesh(new T.PlaneGeometry(30,20),new T.ShaderMaterial({
   transparent:true,depthWrite:false,uniforms:{mapa:{value:alvo.texture},tam:{value:new T.Vector2()}},
@@ -431,18 +446,19 @@ const reflexo=new T.Mesh(new T.PlaneGeometry(30,20),new T.ShaderMaterial({
     gl_FragColor=vec4(pow(c,vec3(.4545)),f);}`
 }));
 reflexo.rotation.x=-Math.PI/2;reflexo.position.set(0,.002,3);reflexo.renderOrder=-1;cena.add(reflexo);
+reflexo.visible=!isMobile;
 R.shadowMap.autoUpdate=false;
 let angulo=null,fq=0;
 function desenhar(){
-  if(portas[1].g.rotation.y!==angulo){angulo=portas[1].g.rotation.y;R.shadowMap.needsUpdate=true}
-  if((fq++&1)===0){
+  if(!isMobile&&portas[1].g.rotation.y!==angulo){angulo=portas[1].g.rotation.y;R.shadowMap.needsUpdate=true}
+  if(!isMobile&&(fq++&1)===0){
     camR.copy(cam);camR.position.y=-cam.position.y;camR.lookAt(mira.x,-mira.y,mira.z);
     if(cam.view&&cam.view.enabled){camR.view.offsetY=-cam.view.offsetY;camR.updateProjectionMatrix()}
     reflexo.visible=piso.visible=sombra.visible=facho.visible=false;
     R.setRenderTarget(alvo);R.render(cena,camR);R.setRenderTarget(null);
     reflexo.visible=piso.visible=sombra.visible=facho.visible=true;
   }
-  R.getDrawingBufferSize(reflexo.material.uniforms.tam.value);
+  if(!isMobile)R.getDrawingBufferSize(reflexo.material.uniforms.tam.value);
   R.render(cena,cam);
 }
 
@@ -462,12 +478,16 @@ const cam=new T.PerspectiveCamera(32,1,.1,100),mira=new T.Vector3(0,1.1,0);
 addEventListener('resize',ajustar);ajustar();
 
 const fase=(t,a,b)=>{const x=Math.min(1,Math.max(0,(t-a)/(b-a)));return x*x*x*(x*(6*x-15)+10)};
-let t=0,antes=null,rodando=false;
+let t=0,antes=null,rodando=false,inicio=null;
 function quadro(agora){
-  if(antes!==null){const d=agora-antes;t+=Math.min(d/1000,1/30);ema=ema*.9+Math.min(d,100)*.1;
+  if(inicio===null)inicio=agora;
+  const d=antes===null?0:agora-antes;
+  t=(agora-inicio)/1000;
+  if(d>0){ema=ema*.9+Math.min(d,100)*.1;
     if(++nq>24&&ema>27&&pr>.65){pr=Math.max(.65,pr*.88);R.setPixelRatio(pr);R.setSize(innerWidth,innerHeight);ema=16;nq=0}}
   antes=agora;
-  R.domElement.style.opacity=fase(t,0,1.1);
+  if(!loadingOff&&t>.18){loadingOff=true;loading.classList.add('oculto')}
+  R.domElement.style.opacity=fase(t,0,isMobile?.7:1.1);
   // aproximação lenta e reta; com as portas 90% abertas, acelera
   const A=4.6,D=1.3,fim=.15;
   const abre=fase(t,2.8,5.2);
@@ -494,7 +514,7 @@ function quadro(agora){
 }
 function tocar(){
   if(intro.classList.contains('fim'))return;
-  t=0;antes=null;
+  t=0;antes=null;inicio=null;
   if(!rodando){rodando=true;requestAnimationFrame(quadro)}
 }
 R.domElement.style.opacity=0;

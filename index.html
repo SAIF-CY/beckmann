@@ -8,14 +8,27 @@
   <meta name="theme-color" content="#F4EFE6">
   <script>
     // Abertura 3D uma vez por sessão. Links com âncora entram direto na seção.
+    // ?abertura=1 força a abertura; ?motion=full ignora prefers-reduced-motion.
     (function () {
-      try {
-        var key = 'beckmann-intro-v1';
-        if (!sessionStorage.getItem(key) && !location.hash) {
-          sessionStorage.setItem(key, '1');
-          location.replace('abertura.html');
-        }
+      var key = 'beckmann-intro-v2';
+      var params = new URLSearchParams(location.search);
+      var force = params.get('abertura') === '1';
+      var forceMotion = params.get('motion') === 'full';
+      var seen = false;
 
+      try {
+        seen = sessionStorage.getItem(key) === '1';
+      } catch (error) {}
+
+      if (force || (!seen && !location.hash)) {
+        if (force) {
+          try { sessionStorage.removeItem(key); } catch (error) {}
+        }
+        location.replace('abertura.html' + (forceMotion ? '?motion=full' : ''));
+        return;
+      }
+
+      try {
         var transitionKey = 'beckmann-intro-transition';
         if (sessionStorage.getItem(transitionKey) === '1') {
           sessionStorage.removeItem(transitionKey);
