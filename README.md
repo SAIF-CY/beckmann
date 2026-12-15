@@ -39,8 +39,18 @@ o 3D nesse caso, use `?abertura=1&motion=full`.
 A transição de saída da abertura usa uma dissolução para o papel e a landing
 recebe uma chegada suave.
 
+## Movimento
+
+A rolagem entre âncoras e o menu mobile usam uma animação própria, com
+cancelamento se você tocar ou rolar durante o movimento. O site respeita a
+preferência do sistema por menos movimento; para forçar a experiência completa,
+use `?motion=full` (a escolha fica salva no navegador) e `?motion=system` para
+voltar ao padrão.
+
 ## Publicar
 
 Por ser estático, pode ser publicado no GitHub Pages usando a raiz deste
 repositório como origem. O `server.mjs` não é usado em produção e não há
 redirect de servidor: `index.html` é a página inicial da Beckmann.
+
+Site publicado em <https://saif-cy.github.io/beckmann/>.

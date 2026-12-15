@@ -13,8 +13,25 @@
       var key = 'beckmann-intro-v2';
       var params = new URLSearchParams(location.search);
       var force = params.get('abertura') === '1';
-      var forceMotion = params.get('motion') === 'full';
+      var motion = params.get('motion');
+      var forceMotion = motion === 'full';
+      var storedMotion = false;
       var seen = false;
+
+      try {
+        if (forceMotion) {
+          localStorage.setItem('beckmann-motion', 'full');
+        } else if (motion === 'system') {
+          localStorage.removeItem('beckmann-motion');
+        }
+        storedMotion = localStorage.getItem('beckmann-motion') === 'full';
+      } catch (error) {}
+
+      var fullMotion = forceMotion || storedMotion;
+
+      if (fullMotion) {
+        document.documentElement.classList.add('force-motion');
+      }
 
       try {
         seen = sessionStorage.getItem(key) === '1';
@@ -24,7 +41,7 @@
         if (force) {
           try { sessionStorage.removeItem(key); } catch (error) {}
         }
-        location.replace('abertura.html' + (forceMotion ? '?motion=full' : ''));
+        location.replace('abertura.html' + (fullMotion ? '?motion=full' : ''));
         return;
       }
 
@@ -119,7 +136,7 @@
   </header>
 
   <!-- Menu mobile em tela cheia -->
-  <div class="mobile-menu" id="menu-mobile" data-menu hidden>
+  <div class="mobile-menu" id="menu-mobile" data-menu aria-hidden="true" hidden>
     <nav class="mobile-menu__nav" aria-label="Navegação mobile">
       <a href="#manifesto">Beckmann</a>
       <a href="#colecoes">Linhas</a>

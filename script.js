@@ -4,11 +4,36 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ------------------------------------------------------------
+     Preferência de movimento (sistema ou ?motion=full)
+     ------------------------------------------------------------ */
+  const motionParam = new URLSearchParams(window.location.search).get('motion');
+
+  try {
+    if (motionParam === 'full') {
+      localStorage.setItem('beckmann-motion', 'full');
+    } else if (motionParam === 'system') {
+      localStorage.removeItem('beckmann-motion');
+    }
+  } catch (error) {}
+
+  let forceMotion = false;
+
+  try {
+    forceMotion = localStorage.getItem('beckmann-motion') === 'full';
+  } catch (error) {}
+
+  if (forceMotion) {
+    document.documentElement.classList.add('force-motion');
+  }
+
+  const canAnimate = !reduceMotion.matches || forceMotion;
+
+  /* ------------------------------------------------------------
      Reveal on scroll
      ------------------------------------------------------------ */
   const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
 
-  if (reduceMotion.matches || !('IntersectionObserver' in window)) {
+  if (!canAnimate || !('IntersectionObserver' in window)) {
     revealEls.forEach((el) => el.classList.add('is-visible'));
   } else {
     const observer = new IntersectionObserver((entries) => {
@@ -64,27 +89,43 @@
   if (toggle && menu) {
     const menuLinks = Array.from(menu.querySelectorAll('a'));
     let lastFocused = null;
+    let closeTimer = 0;
 
     const openMenu = () => {
       lastFocused = document.activeElement;
+      window.clearTimeout(closeTimer);
       menu.hidden = false;
+      menu.setAttribute('aria-hidden', 'false');
+      void menu.offsetWidth;
+      menu.classList.add('is-open');
       toggle.setAttribute('aria-expanded', 'true');
       toggle.setAttribute('aria-label', 'Fechar menu');
       header?.classList.add('is-menu-open');
       document.body.style.overflow = 'hidden';
-      menuLinks[0]?.focus();
+
+      window.requestAnimationFrame(() => {
+        if (toggle.getAttribute('aria-expanded') === 'true') {
+          menuLinks[0]?.focus({ preventScroll: true });
+        }
+      });
     };
 
     const closeMenu = (returnFocus = true) => {
-      menu.hidden = true;
+      menu.classList.remove('is-open');
+      menu.setAttribute('aria-hidden', 'true');
       toggle.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-label', 'Abrir menu');
       header?.classList.remove('is-menu-open');
       document.body.style.overflow = '';
 
+      window.clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(() => {
+        if (!menu.classList.contains('is-open')) menu.hidden = true;
+      }, canAnimate ? 520 : 0);
+
       if (returnFocus) {
         const target = lastFocused instanceof HTMLElement ? lastFocused : toggle;
-        target.focus();
+        target.focus({ preventScroll: true });
       }
     };
 
@@ -101,7 +142,7 @@
     });
 
     document.addEventListener('keydown', (event) => {
-      if (menu.hidden) return;
+      if (toggle.getAttribute('aria-expanded') !== 'true') return;
 
       if (event.key === 'Escape') {
         event.preventDefault();
@@ -125,9 +166,128 @@
     });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 960 && !menu.hidden) closeMenu(false);
+      if (window.innerWidth > 960 && toggle.getAttribute('aria-expanded') === 'true') {
+        closeMenu(false);
+      }
     }, { passive: true });
   }
+
+  /* ------------------------------------------------------------
+     Rolagem suave para âncoras internas
+     ------------------------------------------------------------ */
+  const root = document.documentElement;
+  let scrollFrame = 0;
+  let previousScrollBehavior = '';
+
+  const stopScroll = () => {
+    if (!scrollFrame) return;
+    cancelAnimationFrame(scrollFrame);
+    scrollFrame = 0;
+    root.style.scrollBehavior = previousScrollBehavior;
+  };
+
+  const scrollToTarget = (target, instant = !canAnimate) => {
+    if (!target) return;
+
+    const headerOffset = header ? header.getBoundingClientRect().height : 0;
+    const padding = parseFloat(getComputedStyle(root).scrollPaddingTop) || headerOffset + 16;
+    const rawTop = target.id === 'inicio'
+      ? 0
+      : target.getBoundingClientRect().top + window.scrollY - padding;
+    const maxTop = Math.max(0, root.scrollHeight - window.innerHeight);
+    const top = Math.max(0, Math.min(maxTop, rawTop));
+    const distance = top - window.scrollY;
+
+    if (instant || !canAnimate || Math.abs(distance) < 2) {
+      stopScroll();
+      window.scrollTo(0, top);
+      return;
+    }
+
+    stopScroll();
+    previousScrollBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+
+    const duration = Math.min(1250, Math.max(620, Math.abs(distance) * 0.42));
+    const started = performance.now();
+    const ease = (value) => (
+      value < 0.5
+        ? 4 * value * value * value
+        : 1 - Math.pow(-2 * value + 2, 3) / 2
+    );
+    const startY = window.scrollY;
+
+    const step = (now) => {
+      const progress = Math.min(1, (now - started) / duration);
+      window.scrollTo(0, startY + distance * ease(progress));
+
+      if (progress < 1) {
+        scrollFrame = requestAnimationFrame(step);
+      } else {
+        scrollFrame = 0;
+        root.style.scrollBehavior = previousScrollBehavior;
+      }
+    };
+
+    scrollFrame = requestAnimationFrame(step);
+  };
+
+  if (canAnimate) {
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((eventName) => {
+      window.addEventListener(eventName, stopScroll, { passive: true });
+    });
+  }
+
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (!link) return;
+    if (link.target && link.target !== '_self') return;
+    if (link.hasAttribute('download')) return;
+
+    const href = link.getAttribute('href');
+    if (!href || href.charAt(0) !== '#' || href === '#') return;
+
+    const target = document.getElementById(decodeURIComponent(href.slice(1)));
+    if (!target) return;
+
+    event.preventDefault();
+
+    const menuToggle = document.querySelector('[data-menu-toggle]');
+    const openMenuEl = document.querySelector('[data-menu]');
+    if (
+      openMenuEl &&
+      menuToggle?.getAttribute('aria-expanded') === 'true' &&
+      !link.closest('[data-menu]')
+    ) {
+      menuToggle.click();
+    }
+
+    if (window.location.hash !== href) {
+      try {
+        history.pushState(null, '', href);
+      } catch (error) {
+        window.location.hash = href;
+      }
+    }
+
+    scrollToTarget(target);
+  });
+
+  window.addEventListener('popstate', () => {
+    if (!window.location.hash) {
+      stopScroll();
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    if (target) scrollToTarget(target, true);
+  });
+
+  window.beckmannScrollTo = (target) => scrollToTarget(target);
 
   /* ------------------------------------------------------------
      Progresso de leitura, seção ativa e voltar ao topo
@@ -288,7 +448,7 @@
       if (testimonialStage) testimonialStage.style.opacity = '1';
     };
 
-    if (testimonialStage && !reduceMotion.matches) {
+    if (testimonialStage && canAnimate) {
       testimonialStage.style.transition = 'opacity 0.22s ease';
       testimonialStage.style.opacity = '0';
       window.setTimeout(apply, 200);
@@ -358,7 +518,7 @@
   const initMotion = () => {
     const dark = document.querySelector('.reveal-dark');
 
-    if (reduceMotion.matches || !window.gsap || !window.ScrollTrigger) {
+    if (!canAnimate || !window.gsap || !window.ScrollTrigger) {
       dark?.classList.add('is-static');
       return;
     }

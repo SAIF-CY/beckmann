@@ -283,8 +283,12 @@
 
     const target = document.getElementById('contato');
     if (target) {
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      if (typeof window.beckmannScrollTo === 'function') {
+        window.beckmannScrollTo(target);
+      } else {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      }
     }
 
     window.setTimeout(() => {

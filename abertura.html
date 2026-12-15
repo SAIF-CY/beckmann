@@ -104,12 +104,12 @@ canvas{display:block}
   .stage__kicker{margin-bottom:.65rem}
 }
 @media (prefers-reduced-motion:reduce){
-  #intro{transition-duration:.3s}
-  #intro.fim{transition:opacity .3s,visibility 0s .3s}
-  body.stage-hold .stage__bar i{animation:none;transform:scaleX(1)}
-  main{transition:none}
-  body.is-leaving main{transform:none;filter:none}
-  #intro-loading .intro-loading__line i{animation:none;transform:translateX(70%)}
+  html:not(.force-motion) #intro{transition-duration:.3s}
+  html:not(.force-motion) #intro.fim{transition:opacity .3s,visibility 0s .3s}
+  html:not(.force-motion) body.stage-hold .stage__bar i{animation:none;transform:scaleX(1)}
+  html:not(.force-motion) main{transition:none}
+  html:not(.force-motion) body.is-leaving main{transform:none;filter:none}
+  html:not(.force-motion) #intro-loading .intro-loading__line i{animation:none;transform:translateX(70%)}
 }
 </style>
 </head>
@@ -154,9 +154,25 @@ canvas{display:block}
     const KEY = 'beckmann-intro-v2';
     const FADE_MS = 1200;
     const HOLD_MS = 3500;
-    const forceMotion = new URLSearchParams(location.search).get('motion') === 'full';
+    const queryMotion = new URLSearchParams(location.search).get('motion');
+    let storedMotion = false;
+
+    try {
+      if (queryMotion === 'system') {
+        localStorage.removeItem('beckmann-motion');
+      } else {
+        if (queryMotion === 'full') localStorage.setItem('beckmann-motion', 'full');
+        storedMotion = localStorage.getItem('beckmann-motion') === 'full';
+      }
+    } catch (error) {}
+
+    const forceMotion = queryMotion === 'full' || storedMotion;
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches && !forceMotion;
     const LEAVE_MS = reduceMotion ? 160 : 600;
+
+    if (forceMotion) {
+      document.documentElement.classList.add('force-motion');
+    }
     let ended = false;
     let leaving = false;
 
@@ -193,7 +209,10 @@ const intro=document.getElementById('intro');
 const encerrar=window.beckmannEndIntro;
 
 (function(){
-const forceMotion=new URLSearchParams(location.search).get('motion')==='full';
+const queryMotion=new URLSearchParams(location.search).get('motion');
+let storedMotion=false;
+try{storedMotion=queryMotion==='system'?false:localStorage.getItem('beckmann-motion')==='full'}catch(error){}
+const forceMotion=queryMotion==='full'||storedMotion;
 if(!window.THREE||(matchMedia('(prefers-reduced-motion: reduce)').matches&&!forceMotion))return encerrar();
 const T=THREE;
 const loading=document.getElementById('intro-loading');
