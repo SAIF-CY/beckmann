@@ -105,7 +105,7 @@
 
       window.requestAnimationFrame(() => {
         if (toggle.getAttribute('aria-expanded') === 'true') {
-          menuLinks[0]?.focus({ preventScroll: true });
+          menu.focus({ preventScroll: true });
         }
       });
     };
@@ -151,6 +151,16 @@
       }
 
       if (event.key !== 'Tab') return;
+
+      if (document.activeElement === menu) {
+        event.preventDefault();
+        if (event.shiftKey) {
+          toggle.focus();
+        } else {
+          menuLinks[0]?.focus();
+        }
+        return;
+      }
 
       const focusable = [toggle, ...menuLinks];
       const first = focusable[0];

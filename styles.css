@@ -481,6 +481,10 @@ p {
   transition: opacity 0.32s var(--ease-soft), visibility 0s;
 }
 
+.mobile-menu:focus {
+  outline: none;
+}
+
 .mobile-menu[hidden] {
   display: none;
 }
