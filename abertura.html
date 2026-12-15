@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beckmann — Abertura</title>
+<meta name="theme-color" content="#F4EFE6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 3 36 12v16L20 37 4 28V12Z' fill='%2318222E'/%3E%3Cpath d='M20 3 36 12 20 21 4 12Z' fill='%23A67B4F'/%3E%3Cpath d='M20 21 36 12v16L20 37Z' fill='%232E5A78'/%3E%3Cpath d='M20 21 4 12v16l16 9Z' fill='%23A7C6DA'/%3E%3Cpath d='M20 3 36 12v16L20 37 4 28V12Z' fill='none' stroke='%2318222E' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4EFE6;
+  --paper-2:#EAE1D4;
+  --ink:#18222E;
+  --ink-2:#2C3A48;
+  --walnut:#5C4030;
+  --brass:#7A5630;
+  --brass-light:#A67B4F;
+  --blue:#2E5A78;
+  --muted:#4B443B;
+  --line:rgba(24,34,46,.18);
+  --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --body:"Jost",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --gutter:clamp(1.25rem,4vw,5rem);
+  --ease-soft:cubic-bezier(.22,1,.36,1);
+  --leave-dur:600ms;
+  color-scheme:light;
+}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body)}
+body{overflow:hidden}
+body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")}
+main{
+  position:relative;z-index:0;
+  min-height:100vh;min-height:100svh;
+  box-sizing:border-box;
+  padding:clamp(7rem,12vw,10rem) var(--gutter) clamp(6.5rem,10vw,8rem);
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  background:
+    radial-gradient(120% 90% at 85% 10%,rgba(167,198,218,.18),transparent 55%),
+    radial-gradient(90% 80% at 0% 100%,rgba(166,123,79,.12),transparent 60%),
+    var(--paper);
+  transition:
+    opacity var(--leave-dur) var(--ease-soft),
+    transform var(--leave-dur) var(--ease-soft),
+    filter var(--leave-dur) var(--ease-soft);
+  will-change:opacity,transform,filter;
+}
+body.is-leaving main{opacity:0;transform:translateY(-10px) scale(.995);filter:blur(3px)}
+.stage__top{position:absolute;z-index:2;top:clamp(1.25rem,3.2vw,2.75rem);left:var(--gutter);right:var(--gutter);display:flex;align-items:center;gap:.85rem}
+.brand-mark{display:block;flex:none;width:32px;height:32px}
+.brand-mark svg{display:block;width:100%;height:100%}
+.stage__wordmark{display:flex;flex-direction:column;line-height:1}
+.stage__name{font-family:var(--display);font-size:1.5rem;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
+.stage__name sup{font-family:var(--body);font-size:.42em;font-weight:400;letter-spacing:0;vertical-align:super}
+.stage__meta{margin-top:.35rem;font-size:.58rem;font-weight:400;letter-spacing:.18em;line-height:1.3;text-transform:uppercase;color:var(--muted)}
+.stage__inner{position:relative;z-index:2;width:100%;max-width:64rem}
+.stage__kicker{margin:0 0 clamp(.7rem,1.6vw,1rem);font-size:.68rem;font-weight:400;letter-spacing:.22em;line-height:1.4;text-transform:uppercase;color:var(--muted)}
+.stage__title{margin:0;max-width:15ch;font-family:var(--display);font-size:clamp(2.9rem,10.5vw,7rem);font-weight:400;line-height:.9;letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
+.stage__title em{font-style:italic;color:var(--walnut)}
+.stage__sub{max-width:38ch;margin:clamp(1.5rem,3vw,2.4rem) 0 0;font-size:clamp(1rem,1.2vw,1.1rem);font-weight:400;line-height:1.7;color:var(--muted);text-wrap:pretty}
+.stage__sub::before{content:"";display:block;width:3rem;height:1px;margin-bottom:1rem;background:var(--brass-light)}
+.stage__foot{position:absolute;z-index:2;left:var(--gutter);right:var(--gutter);bottom:clamp(1.25rem,3.2vw,2.5rem);display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:.58rem;font-weight:400;letter-spacing:.16em;line-height:1.4;text-transform:uppercase;color:var(--muted)}
+.stage__foot-brand{white-space:nowrap}
+.stage__progress{display:flex;flex:0 1 17rem;align-items:center;gap:.7rem;margin-left:auto}
+.stage__progress > span:first-child{white-space:nowrap}
+.stage__bar{position:relative;display:block;flex:1;min-width:3rem;height:1px;background:var(--line);overflow:hidden}
+.stage__bar i{position:absolute;inset:0;display:block;background:var(--blue);transform:scaleX(0);transform-origin:left}
+body.stage-hold .stage__bar i{animation:stage-progress 3.5s linear forwards}
+@keyframes stage-progress{to{transform:scaleX(1)}}
+
+#intro{overflow:hidden;position:fixed;inset:0;background:#050403;z-index:2;transition:opacity 1.2s}
+#intro.fim{opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 0s 1.2s}
+canvas{display:block}
+#intro::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.06;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+#intro::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 22vmax rgba(10,6,2,.6)}
+#luz{position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none;background:radial-gradient(circle closest-side,#fff 0,#fff6e2 55%,transparent);transform:scale(0)}
+#pular{position:absolute;z-index:2;right:clamp(1rem,3vw,1.5rem);bottom:clamp(1rem,3vw,1.5rem);padding:12px 18px;font:400 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#eadbb8;background:rgba(5,4,3,.18);border:1px solid rgba(234,219,184,.4);cursor:pointer;backdrop-filter:blur(8px);transition:background .3s,border-color .3s}
+#pular:hover{background:rgba(234,219,184,.12);border-color:rgba(234,219,184,.7)}
+#pular:focus-visible{outline:2px solid #eadbb8;outline-offset:4px}
+
+@media (max-width:560px){
+  .brand-mark{width:27px;height:27px}
+  .stage__top{gap:.7rem}
+  .stage__name{font-size:1.28rem}
+  .stage__meta{font-size:.5rem;letter-spacing:.14em}
+  .stage__foot{flex-direction:column;align-items:flex-start;gap:.7rem}
+  .stage__progress{flex:1 1 100%;width:100%;margin-left:0}
+  .stage__bar{flex:1}
+}
+@media (max-height:640px){
+  main{padding-top:4.5rem;padding-bottom:4.5rem}
+  .stage__title{max-width:18ch;font-size:clamp(2.2rem,8.5vw,4.2rem)}
+  .stage__sub{margin-top:1.1rem}
+  .stage__kicker{margin-bottom:.65rem}
+}
+@media (prefers-reduced-motion:reduce){
+  #intro{transition-duration:.3s}
+  #intro.fim{transition:opacity .3s,visibility 0s .3s}
+  body.stage-hold .stage__bar i{animation:none;transform:scaleX(1)}
+  main{transition:none}
+  body.is-leaving main{transform:none;filter:none}
+}
+</style>
+</head>
+<body>
+<main aria-labelledby="stage-title">
+  <header class="stage__top">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 40 40" role="img" focusable="false">
+        <path d="M20 3 36 12v16L20 37 4 28V12Z" fill="#18222E"/>
+        <path d="M20 3 36 12 20 21 4 12Z" fill="#A67B4F"/>
+        <path d="M20 21 36 12v16L20 37Z" fill="#2E5A78"/>
+        <path d="M20 21 4 12v16l16 9Z" fill="#A7C6DA"/>
+        <path d="M20 3 36 12v16L20 37 4 28V12Z" fill="none" stroke="#18222E" stroke-width="1.4" stroke-linejoin="round"/>
+      </svg>
+    </span>
+    <span class="stage__wordmark" translate="no">
+      <span class="stage__name">beckmann<sup>®</sup></span>
+      <span class="stage__meta">móveis odontológicos · desde 2010</span>
+    </span>
+  </header>
+
+  <div class="stage__inner">
+    <p class="stage__kicker">Móveis odontológicos · Curitiba</p>
+    <h1 id="stage-title" class="stage__title">Feito sob medida para o <em>seu consultório</em></h1>
+    <p class="stage__sub">Um móvel pensado para quem atende com excelência.</p>
+  </div>
+
+  <div class="stage__foot" aria-hidden="true">
+    <span class="stage__foot-brand">Beckmann · Móveis Odontológicos</span>
+    <span class="stage__progress">
+      <span>Entrando no site</span>
+      <span class="stage__bar"><i></i></span>
+    </span>
+  </div>
+</main>
+<div id="intro"><div id="luz"></div><button id="pular" type="button">Pular abertura</button></div>
+
+<script>
+  (function () {
+    const intro = document.getElementById('intro');
+    const skip = document.getElementById('pular');
+    const KEY = 'beckmann-intro-v1';
+    const FADE_MS = 1200;
+    const HOLD_MS = 3500;
+    const LEAVE_MS = matchMedia('(prefers-reduced-motion: reduce)').matches ? 160 : 600;
+    let ended = false;
+    let leaving = false;
+
+    const goToSite = () => {
+      if (leaving) return;
+      leaving = true;
+      document.body.classList.add('is-leaving');
+      try {
+        sessionStorage.setItem(KEY, '1');
+        sessionStorage.setItem('beckmann-intro-transition', '1');
+      } catch (error) {}
+      window.setTimeout(() => window.location.replace('./'), LEAVE_MS);
+    };
+
+    const endIntro = () => {
+      if (ended) return;
+      ended = true;
+      intro.classList.add('fim');
+      window.setTimeout(() => document.body.classList.add('stage-hold'), FADE_MS);
+      window.setTimeout(goToSite, FADE_MS + HOLD_MS);
+    };
+
+    window.beckmannEndIntro = endIntro;
+    skip.addEventListener('click', endIntro);
+
+    // Se o CDN do Three.js falhar ou demorar, a abertura não prende o visitante.
+    window.setTimeout(() => { if (!ended) endIntro(); }, 12000);
+  })();
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const intro=document.getElementById('intro');
+const encerrar=window.beckmannEndIntro;
+
+(function(){
+if(!window.THREE||matchMedia('(prefers-reduced-motion: reduce)').matches)return encerrar();
+const T=THREE;
+let R;
+try{R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){return encerrar()}
+let pr=Math.min(devicePixelRatio,innerWidth<700?1.25:1.5),ema=16,nq=0;R.setPixelRatio(pr);
+R.outputEncoding=T.sRGBEncoding;
+R.toneMapping=T.ACESFilmicToneMapping;
+R.toneMappingExposure=.95;
+R.shadowMap.enabled=true;
+R.shadowMap.type=T.PCFSoftShadowMap;
+intro.prepend(R.domElement);
+
+const cena=new T.Scene();
+const cor=c=>new T.Color(c).convertSRGBToLinear();
+cena.background=cor('#24211e');
+
+// Ambiente de estúdio, usado nos reflexos do inox e do piso
+const est=new T.Scene();est.background=cor('#1c1a17');
+[[0,5,0,6,.1,6,'#fff4e2',4],[-5,2,2,.1,3,4,'#ffe9cc',1.6],[5,2,1,.1,4,1,'#ffe9cc',2.2],[0,2,6,4,2,.1,'#ffe9cc',1.2],[0,-.3,0,14,.1,14,'#5c554b',.55]].forEach(([x,y,z,w,h,d,c,k])=>{
+  const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k)}));
+  m.position.set(x,y,z);est.add(m);
+});
+cena.environment=new T.PMREMGenerator(R).fromScene(est,.04).texture;
+
+const mat=(c,r=.5,m=0,e=.35)=>new T.MeshStandardMaterial({color:cor(c),roughness:r,metalness:m,envMapIntensity:e});
+const laca=mat('#e9e8e4',.34), interno=mat('#312f2c',.7,0,.03), tampo=mat('#f1efea',.2,0,.5);
+const inox=mat('#d5d5d3',.22,1,1.2), cromo=mat('#cfd1d3',.05,1,1.5), latao=mat('#b8915a',.28,1,1);
+const escuro=mat('#191715',.5);
+
+function add(geo,m,x=0,y=0,z=0,pai=cena){
+  const o=new T.Mesh(geo,m);o.position.set(x,y,z);
+  o.castShadow=o.receiveShadow=true;pai.add(o);return o;
+}
+function macio(w,h,d,e){
+  const g=new T.BoxGeometry(w,h,d,24,8,14),p=g.attributes.position,n=g.attributes.normal;
+  const m=new T.Vector3(w/2-e,h/2-e,d/2-e),min=m.clone().negate(),v=new T.Vector3(),c=new T.Vector3();
+  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);c.copy(v).clamp(min,m);v.sub(c).normalize();
+    n.setXYZ(i,v.x,v.y,v.z);v.multiplyScalar(e).add(c);p.setXYZ(i,v.x,v.y,v.z)}
+  return g;
+}
+function chanfro(w,h,d){
+  const e=Math.min(.009,Math.min(w,h,d)/4),a=w/2-e,b=h/2-e,q=new T.Shape();
+  q.moveTo(-a,-b);q.lineTo(a,-b);q.lineTo(a,b);q.lineTo(-a,b);
+  const g=new T.ExtrudeGeometry(q,{depth:d-2*e,bevelThickness:e,bevelSize:e,bevelSegments:4});
+  g.translate(0,0,e-d/2);return g;
+}
+const cx=(w,h,d,m,x,y,z,p)=>add(chanfro(w,h,d),m,x,y,z,p);
+const cil=(r,h,m,x,y,z,p,r2=r)=>add(new T.CylinderGeometry(r,r2,h,40),m,x,y,z,p);
+
+// Texturas geradas por código
+function textura(base,linhas,veio,rx,ry){
+  const c=document.createElement('canvas');c.width=c.height=1024;
+  const g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,1024,1024);
+  for(let i=0;i<linhas;i++){
+    let x=Math.random()*1024,y=veio?0:Math.random()*1024;
+    g.strokeStyle=`rgba(${Math.random()<.5?'255,238,210':'30,16,6'},${Math.random()*.12})`;
+    g.lineWidth=Math.random()*(veio?5:2);g.beginPath();g.moveTo(x,y);
+    for(let j=0;j<12;j++){x+=(Math.random()-.5)*(veio?10:70);y+=veio?95:(Math.random()-.3)*45;g.lineTo(x,y)}
+    g.stroke();
+  }
+  const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;
+  t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;return t;
+}
+
+// ---------- Sala ----------
+const piso=add(new T.PlaneGeometry(30,20),mat('#b8b1a6',.22,0,.25),0,0,3);
+piso.material.map=textura('#a89d8e',140,false,4,3);piso.rotation.x=-Math.PI/2;
+add(new T.PlaneGeometry(30,10),mat('#2e2a26',.9,0,.1),0,5,-.85);add(new T.PlaneGeometry(4.6,6),mat('#120e0b',.95),0,3,-.82);
+const sancaLuz=add(new T.PlaneGeometry(5.6,1.8),new T.MeshBasicMaterial({map:halo('rgba(255,196,120,.5)','rgba(255,170,90,.14)'),transparent:true,blending:T.AdditiveBlending,depthWrite:false}),0,3.95,-.74);sancaLuz.castShadow=sancaLuz.receiveShadow=false;
+
+const nogueira=mat('#b5a99c',.5,0,.15);nogueira.map=textura('#4c3020',500,true,.3,1);
+for(let i=0;i<27;i++)cx(.11,6,.07,nogueira,-2.08+i*.16,3,-.79);
+
+const luz=new T.MeshBasicMaterial({color:new T.Color('#c99a55').multiplyScalar(1.2)});
+[-2.22,2.22].forEach(x=>cx(.025,6,.02,luz,x,3,-.78));
+
+// Espelho redondo com halo de luz e moldura em latão
+add(new T.CircleGeometry(.72,64),luz,.45,2.95,-.73);
+add(new T.CircleGeometry(.65,64),mat('#9b9994',.03,1,1.0),.45,2.95,-.72);
+add(new T.TorusGeometry(.655,.016,12,80),latao,.45,2.95,-.71);
+
+// ---------- Móvel (105 x 53 x 85 cm) ----------
+cx(2.2,.18,1,laca,0,.09,-.02);
+cx(2.29,.05,1.11,interno,0,.205,0);
+cx(2.29,1.63,.04,interno,0,1.025,-.535);
+[-1.125,1.125].forEach(x=>cx(.04,1.63,1.11,interno,x,1.025,0));
+[-1.16,1.16].forEach(x=>cx(.02,1.65,1.11,laca,x,1.025,0));
+const divisoria=interno.clone();divisoria.transparent=true;
+cx(.05,1.6,1.08,divisoria,0,1.025,0);
+cx(1.1,.03,1.06,interno,-.56,1.36,-.01);
+[1.57,1.07].forEach(y=>cx(1.1,.03,1.06,interno,.56,y,-.01));
+cx(2.29,.08,.04,laca,0,1.8,.54);
+// tampo com cuba redonda à esquerda e frontão baixo no fundo
+const s=new T.Shape();
+s.moveTo(-1.17,-.58);s.lineTo(1.17,-.58);s.lineTo(1.17,.58);s.lineTo(-1.17,.58);
+const furo=new T.Path();furo.absarc(-.55,-.1,.32,0,Math.PI*2,true);s.holes.push(furo);
+const bancada=add(new T.ExtrudeGeometry(s,{depth:.07,bevelThickness:.02,bevelSize:.02,bevelSegments:4,curveSegments:48}),tampo,0,1.91,0);
+bancada.rotation.x=Math.PI/2;
+cx(2.36,.11,.05,tampo,0,1.99,-.58);
+const perfil=[[0,-.25],[.12,-.248],[.22,-.23],[.29,-.18],[.33,-.1],[.345,-.02],[.35,0],[.37,.008],[.4,.014]].map(p=>new T.Vector2(...p));
+const aco=mat('#a9abad',.3,1,1.1);aco.side=T.DoubleSide;
+aco.bumpMap=tela(256,(g,n)=>{g.fillStyle='#808080';g.fillRect(0,0,n,n);for(let i=0;i<500;i++){const v=110+Math.random()*50|0;g.fillStyle=`rgb(${v},${v},${v})`;g.fillRect(0,Math.random()*n,n,1)}});
+aco.bumpMap.repeat.set(1,3);aco.bumpScale=.003;
+add(new T.LatheGeometry(perfil,72),aco,-.55,1.932,-.1);
+add(new T.TorusGeometry(.33,.012,10,72),inox,-.55,1.937,-.1).rotation.x=Math.PI/2;
+cil(.07,.012,inox,-.55,1.69,-.1);cil(.03,.014,escuro,-.55,1.693,-.1);
+cil(.036,.2,cromo,-.55,1.6,-.1);
+[1.66,1.52].forEach(y=>add(new T.TorusGeometry(.044,.011,10,24),cromo,-.55,y,-.1).rotation.x=Math.PI/2);
+add(new T.TubeGeometry(new T.CatmullRomCurve3([[0,0,0],[0,-.06,0],[0,-.1,-.04],[0,-.1,-.15],[0,-.1,-.45]].map(p=>new T.Vector3(...p))),24,.033,12),cromo,-.55,1.5,-.1);
+// torneira de bica alta
+cil(.055,.07,cromo,-.62,1.965,-.46);
+add(new T.TubeGeometry(new T.CatmullRomCurve3([[0,0,0],[0,.36,0],[.01,.56,.06],[.04,.62,.18],[.07,.55,.3],[.07,.43,.34]].map(p=>new T.Vector3(...p))),80,.028,24),cromo,-.62,1.99,-.46);
+cil(.034,.05,cromo,-.55,2.38,-.12);add(new T.TorusGeometry(.036,.007,10,24),cromo,-.55,2.355,-.12).rotation.x=Math.PI/2;
+cil(.016,.17,cromo,-.75,2.08,-.46).rotation.z=Math.PI/2;
+[2.0,1.95].forEach(y=>add(new T.TorusGeometry(.058,.008,12,40),cromo,-.62,y,-.46).rotation.x=Math.PI/2);
+// Móveis brancos do consultório
+const branco=mat('#eceae5',.4,0,.18);
+[-4.4,5.1].forEach(x=>{
+  cx(1.2,3.2,.6,branco,x,1.6,-.5);
+  cx(.012,3.1,.01,escuro,x,1.6,-.19);
+  [-.08,.08].forEach(d=>cil(.014,.5,latao,x+d,1.6,-.17));
+});
+// Portas lisas com puxador em arco cromado
+const portas=[-1,1].map(l=>{
+  const g=new T.Group();g.position.set(l*1.17,1.015,.575);cena.add(g);
+  cx(1.16,1.63,.045,laca,-l*.58,0,0,g);
+  const hx=-l*.9;
+  add(new T.TubeGeometry(new T.CatmullRomCurve3([[hx-.14,.6,.04],[hx-.08,.57,.075],[hx,.56,.085],[hx+.08,.57,.075],[hx+.14,.6,.04]].map(p=>new T.Vector3(...p))),24,.013,10),cromo,0,0,0,g);
+  [-.62,.62].forEach(y=>cx(.13,.09,.03,inox,-l*.09,y,-.035,g));
+  return{g,l};
+});
+// ---------- Detalhes ----------
+function tela(n,fn){const c=document.createElement('canvas');c.width=c.height=n;fn(c.getContext('2d'),n);
+  const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;return t}
+// porcelanato com veios e rejunte
+const porc=tela(1024,(g,n)=>{
+  g.fillStyle='#d9d4cb';g.fillRect(0,0,n,n);
+  for(let i=0;i<60;i++){let x=Math.random()*n,y=Math.random()*n;g.beginPath();g.moveTo(x,y);
+    for(let j=0;j<14;j++){x+=Math.random()*60-20;y+=Math.random()*60-30;g.lineTo(x,y)}
+    g.strokeStyle=`rgba(105,94,82,${Math.random()*.16})`;g.lineWidth=Math.random()*3;g.stroke()}
+  g.strokeStyle='#958d82';g.lineWidth=3;g.strokeRect(0,0,n,n);
+});
+porc.encoding=T.sRGBEncoding;porc.repeat.set(20,13);piso.material.map=porc;piso.material.color.set('#4a4642');
+// microtextura da laca e do reboco
+const grao=tela(256,(g,n)=>{for(let i=0;i<n*n;i++){const v=118+Math.random()*20|0;g.fillStyle=`rgb(${v},${v},${v})`;g.fillRect(i%n,i/n|0,1,1)}});
+grao.repeat.set(4,4);
+[laca,tampo,branco].forEach(m=>{m.bumpMap=grao;m.bumpScale=.0012});
+
+const vidro=(c,o)=>{const m=mat(c,.04,0,1.3);m.transparent=true;m.opacity=o;return m};
+const louca=mat('#e8e3da',.18,0,.6),petala=mat('#f4f1ec',.6,0,.3),verde=mat('#2f4a28',.4,0,.3);
+const bola=(r,m,x,y,z,sx=1,sy=1,sz=1)=>{const o=add(new T.SphereGeometry(r,24,16),m,x,y,z);o.scale.set(sx,sy,sz);return o};
+const tubo=(pts,r,m)=>add(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p))),40,r,12),m);
+portas.forEach(({g,l})=>[-.62,.62].forEach(y=>cil(.04,.015,cromo,-l*.12,y,-.045,g).rotation.x=Math.PI/2));
+// prateleiras de parede com livros e cerâmicas
+[-2.65,2.65].forEach(x=>{
+  cx(.95,.04,.26,branco,x,2.25,-.71);
+  [0,1,2,3].forEach(i=>cx(.055,.3-(i%2)*.04,.2,mat(['#b8ab97','#e4ded2','#6e6256','#cfc6b6'][i],.8),x-.33+i*.062,2.42-(i%2)*.02,-.71));
+  bola(.11,louca,x+.12,2.37,-.71,1,.95,1);cil(.025,.09,louca,x+.12,2.5,-.71);
+  cil(.06,.2,mat('#a98f73',.5),x+.34,2.37,-.71,cena,.075);
+});
+// rodapé, sanca e spots embutidos
+cx(30,.11,.04,branco,0,.055,-.74);cx(12,.09,.14,branco,0,4.35,-.76);
+[-2.65,2.65].forEach(x=>{const d=new T.PointLight('#ffdcae',.4,2.6,2);d.position.set(x,3.9,-.35);cena.add(d);
+  cil(.065,.04,latao,x,4.29,-.71);add(new T.CircleGeometry(.048,24),new T.MeshBasicMaterial({color:'#fff0d6'}),x,4.268,-.71).rotation.x=Math.PI/2});
+// ---------- Planta: cada folha nasce de um caule preso à terra ----------
+cil(.29,.68,mat('#d8d2c8',.35,0,.4),-2.5,.34,-.1,cena,.21);
+add(new T.TorusGeometry(.285,.018,12,48),latao,-2.5,.68,-.1).rotation.x=Math.PI/2;
+cil(.27,.02,mat('#241a12',1),-2.5,.675,-.1);
+const nerv=tela(256,(g,n)=>{g.fillStyle='#2e4c2b';g.fillRect(0,0,n,n);g.strokeStyle='#6d8a4f';
+  g.lineWidth=4;g.beginPath();g.moveTo(128,0);g.lineTo(128,n);g.stroke();g.lineWidth=1.5;
+  for(let y=20;y<n;y+=22){g.beginPath();g.moveTo(0,y-34);g.quadraticCurveTo(80,y-22,128,y);g.quadraticCurveTo(176,y-22,n,y-34);g.stroke()}});
+nerv.encoding=T.sRGBEncoding;
+const mf=mat('#ffffff',.38,0,.35);mf.map=nerv;mf.side=T.DoubleSide;
+const caule=mat('#3d5530',.6);
+for(let i=0;i<17;i++){
+  const a=i*2.4,h=.95+(i/17)*.95,raio=.08+(i%4)*.045,L=.46-(i%3)*.05;
+  const px=-2.5+Math.sin(a)*raio,pz=-.1+Math.cos(a)*raio;
+  tubo([[-2.5+Math.sin(a)*.05,.66,-.1+Math.cos(a)*.05],[-2.5+Math.sin(a)*raio*.4,(h+.66)/2,-.1+Math.cos(a)*raio*.4],[px,h,pz]],.009,caule);
+  const g=new T.PlaneGeometry(1,1,10,16),p=g.attributes.position;
+  for(let j=0;j<p.count;j++){const u=p.getX(j),w=p.getY(j)+.5;
+    p.setXYZ(j,u*L*.62*Math.sin(Math.PI*Math.pow(w,.75)),Math.abs(u)*L*.14-w*w*L*.35,w*L)}
+  g.computeVertexNormals();
+  const f=add(g,mf,px,h,pz);f.rotation.order='YXZ';f.rotation.set(-.75+(i%3)*.2,a,0);
+}
+
+// ---------- Cadeira odontológica discreta, ao fundo ----------
+const couro=mat('#7d756b',.5,0,.25),ceu=mat('#3a3631',.5,0,.2);
+const cad=new T.Group();cad.position.set(3.3,0,-.25);cena.add(cad);
+cil(.42,.06,escuro,0,.03,0,cad);cil(.13,.5,cromo,0,.31,0,cad);
+cx(.8,.2,.62,branco,0,.66,0,cad);add(macio(.78,.15,.64,.06),couro,0,.84,0,cad);
+const dorso=new T.Group();dorso.position.set(.38,.88,0);dorso.rotation.z=.4;cad.add(dorso);
+add(macio(1.05,.14,.62,.06),couro,.52,0,0,dorso);add(macio(.3,.12,.34,.05),couro,1.18,0,0,dorso);
+const pe=new T.Group();pe.position.set(-.42,.78,0);pe.rotation.z=-.35;cad.add(pe);
+add(macio(.5,.1,.5,.04),couro,-.25,0,0,pe);
+cil(.045,3.6,branco,4.9,1.8,-.7);
+tubo([[4.9,3.6,-.7],[4.4,3.85,-.4],[3.7,3.7,-.1]],.04,branco);
+bola(.3,branco,3.6,3.5,-.15,1,.28,.8);
+cil(.24,.012,new T.MeshBasicMaterial({color:new T.Color('#fff2d8').multiplyScalar(.9)}),3.6,3.39,-.15);
+add(macio(.46,.13,.46,.064),ceu,3.7,.78,.85);cil(.035,.55,cromo,3.7,.44,.85);
+for(let i=0;i<5;i++){const a=i*1.2566,x=3.7+Math.cos(a)*.26,z=.85+Math.sin(a)*.26;
+  tubo([[3.7,.18,.85],[x,.1,z]],.022,cromo);bola(.042,escuro,x,.045,z)}
+// ---------- Iluminação ----------
+cena.add(new T.HemisphereLight('#e9e4dc','#3a332c',.06));
+const principal=new T.SpotLight('#ffedd2',6.5,14,.36,1,1.2);
+principal.position.set(0,5.2,2.4);principal.target.position.set(0,.9,0);
+principal.castShadow=true;principal.shadow.mapSize.set(1024,1024);principal.shadow.bias=-.0003;
+cena.add(principal,principal.target);
+// facho visível, como um refletor de teatro
+const facho=new T.Mesh(new T.CylinderGeometry(.12,2.1,5.2,64,1,true),
+  new T.ShaderMaterial({transparent:true,blending:T.AdditiveBlending,depthWrite:false,
+  vertexShader:'varying vec3 n,p;varying float h;void main(){n=normalize(normalMatrix*normal);vec4 q=modelViewMatrix*vec4(position,1.);p=q.xyz;h=uv.y;gl_Position=projectionMatrix*q;}',
+  fragmentShader:'varying vec3 n,p;varying float h;void main(){float a=pow(abs(dot(normalize(n),normalize(-p))),3.)*.15*smoothstep(0.,.55,h)*(1.-smoothstep(.85,1.,h));gl_FragColor=vec4(1.,.9,.72,a);}'}));
+facho.position.set(0,2.6,.3);cena.add(facho);
+const po=new Float32Array(180);
+for(let i=0;i<60;i++){const y=-2.4+Math.random()*4.6,a=Math.random()*6.283,q=Math.random()*.85*(.12+1.98*(2.6-y)/5.2);po[i*3]=Math.cos(a)*q;po[i*3+1]=y;po[i*3+2]=Math.sin(a)*q}
+const gg=new T.BufferGeometry();gg.setAttribute('position',new T.BufferAttribute(po,3));
+const poeira=new T.Points(gg,new T.PointsMaterial({color:'#fff0d0',size:.03,transparent:true,opacity:.55,blending:T.AdditiveBlending,depthWrite:false}));
+facho.add(poeira);
+const luzes=[-.68,.68].map(x=>{
+  const p=new T.PointLight('#ffe6bd',0,3.2,2);p.position.set(x,1.15,-.3);cena.add(p);return p;
+});
+function halo(centro,meio){
+  const c=document.createElement('canvas');c.width=c.height=256;
+  const g=c.getContext('2d'),d=g.createRadialGradient(128,128,0,128,128,128);
+  d.addColorStop(0,centro);d.addColorStop(.45,meio);d.addColorStop(1,'rgba(0,0,0,0)');
+  g.fillStyle=d;g.fillRect(0,0,256,256);return new T.CanvasTexture(c);
+}
+// sombra de contato no piso
+const sombra=new T.Mesh(new T.PlaneGeometry(3.8,2),new T.MeshBasicMaterial(
+  {map:halo('rgba(0,0,0,.75)','rgba(0,0,0,.45)'),transparent:true,depthWrite:false}));
+sombra.rotation.x=-Math.PI/2;sombra.position.set(0,.003,0);cena.add(sombra);
+// clarão que nasce no fundo do móvel
+const brilho=new T.Sprite(new T.SpriteMaterial({map:halo('#ffffff','rgba(255,226,170,.75)'),
+  transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:0,toneMapped:false}));
+brilho.position.set(0,1.1,-.46);cena.add(brilho);
+
+// ---------- Reflexo no piso ----------
+const alvo=new T.WebGLRenderTarget(384,384);
+const camR=new T.PerspectiveCamera();
+const reflexo=new T.Mesh(new T.PlaneGeometry(30,20),new T.ShaderMaterial({
+  transparent:true,depthWrite:false,uniforms:{mapa:{value:alvo.texture},tam:{value:new T.Vector2()}},
+  vertexShader:'varying vec3 w;void main(){w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}',
+  fragmentShader:`uniform sampler2D mapa;uniform vec2 tam;varying vec3 w;
+  void main(){vec2 u=gl_FragCoord.xy/tam;u.y=1.-u.y;vec3 c=vec3(0.);
+    for(int i=-2;i<=2;i++)for(int j=-1;j<=1;j++)c+=texture2D(mapa,u+vec2(float(j)*.004,float(i)*.008)).rgb;
+    c/=15.;float f=.4*(1.-smoothstep(1.,4.5,length(w.xz)));
+    gl_FragColor=vec4(pow(c,vec3(.4545)),f);}`
+}));
+reflexo.rotation.x=-Math.PI/2;reflexo.position.set(0,.002,3);reflexo.renderOrder=-1;cena.add(reflexo);
+R.shadowMap.autoUpdate=false;
+let angulo=null,fq=0;
+function desenhar(){
+  if(portas[1].g.rotation.y!==angulo){angulo=portas[1].g.rotation.y;R.shadowMap.needsUpdate=true}
+  if((fq++&1)===0){
+    camR.copy(cam);camR.position.y=-cam.position.y;camR.lookAt(mira.x,-mira.y,mira.z);
+    if(cam.view&&cam.view.enabled){camR.view.offsetY=-cam.view.offsetY;camR.updateProjectionMatrix()}
+    reflexo.visible=piso.visible=sombra.visible=facho.visible=false;
+    R.setRenderTarget(alvo);R.render(cena,camR);R.setRenderTarget(null);
+    reflexo.visible=piso.visible=sombra.visible=facho.visible=true;
+  }
+  R.getDrawingBufferSize(reflexo.material.uniforms.tam.value);
+  R.render(cena,cam);
+}
+
+// ---------- Câmera ----------
+let dist=8;
+function ajustar(){
+  R.setSize(innerWidth,innerHeight);
+  cam.aspect=innerWidth/innerHeight;
+  const emPe=cam.aspect<1;
+  // em pé: abre a lente em vez de afastar demais a câmera
+  dist=emPe?8:Math.max(6.4,8.2/cam.aspect);
+  cam.fov=emPe?2*Math.atan(1.6/(8*cam.aspect))*180/Math.PI:32;
+  if(emPe)cam.setViewOffset(innerWidth,innerHeight,0,-Math.round(innerHeight*.03),innerWidth,innerHeight);else cam.clearViewOffset();
+  cam.updateProjectionMatrix();
+}
+const cam=new T.PerspectiveCamera(32,1,.1,100),mira=new T.Vector3(0,1.1,0);
+addEventListener('resize',ajustar);ajustar();
+
+const fase=(t,a,b)=>{const x=Math.min(1,Math.max(0,(t-a)/(b-a)));return x*x*x*(x*(6*x-15)+10)};
+let t=0,antes=null,rodando=false;
+function quadro(agora){
+  if(antes!==null){const d=agora-antes;t+=Math.min(d/1000,1/30);ema=ema*.9+Math.min(d,100)*.1;
+    if(++nq>24&&ema>27&&pr>.65){pr=Math.max(.65,pr*.88);R.setPixelRatio(pr);R.setSize(innerWidth,innerHeight);ema=16;nq=0}}
+  antes=agora;
+  R.domElement.style.opacity=fase(t,0,1.1);
+  // aproximação lenta e reta; com as portas 90% abertas, acelera
+  const A=4.6,D=1.3,fim=.15;
+  const abre=fase(t,2.8,5.2);
+  const longe=dist*1.5,meio=dist*.78,v=(longe-meio)/A;
+  const k=Math.min(1,Math.max(0,(t-A)/D));
+  const z=t<A?longe-(longe-meio)*(t/A)**2*(2-t/A):meio-v*D*k-(meio-v*D-fim)*k*k*k;
+  cam.position.set(0,1.1,z);
+  mira.set(0,1.1,z-5);cam.lookAt(mira);
+  portas.forEach(p=>p.g.rotation.y=p.l*abre*1.85);
+  principal.intensity=6.5*(.35+.65*fase(t,0,1.4));
+  const acende=fase(t,4.9,5.9),clarao=fase(t,5.55,6.25);
+  luzes.forEach(p=>p.intensity=acende*acende*2.2);
+  poeira.rotation.y=t*.08;poeira.position.y=Math.sin(t*.7)*.06;
+  brilho.material.opacity=acende;
+  brilho.scale.set(.3+2.5*acende,.2+1.5*acende,1);
+  divisoria.opacity=1-fase(t,5.5,5.8);
+  const l=document.getElementById('luz');
+  l.style.opacity=Math.min(1,clarao*1.8);
+  l.style.transform=`scale(${.1+clarao*4.6})`;
+  desenhar();
+  if(t>6.4)encerrar();
+  if(t<7.7&&!(t<6.4&&intro.classList.contains('fim')))requestAnimationFrame(quadro);
+  else rodando=false;
+}
+function tocar(){
+  if(intro.classList.contains('fim'))return;
+  t=0;antes=null;
+  if(!rodando){rodando=true;requestAnimationFrame(quadro)}
+}
+R.domElement.style.opacity=0;
+setTimeout(()=>{R.compile(cena,cam);cam.position.set(0,1.1,dist*1.5);cam.lookAt(0,1.1,0);desenhar();requestAnimationFrame(()=>requestAnimationFrame(tocar))},60);
+})();
+</script>
+</body>
+</html>

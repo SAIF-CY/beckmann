@@ -1,0 +1,11 @@
+node_modules/
+.server.log
+.DS_Store
+
+# dados locais e credenciais
+.env
+.env.*
+acesso-lan.png
+
+# configuração local do editor/agente
+.opencode/

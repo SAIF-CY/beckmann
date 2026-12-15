@@ -1,0 +1,11 @@
+{
+  "name": "beckmann-moveis",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site da Beckmann Móveis Odontológicos — landing, catálogo e abertura 3D.",
+  "scripts": {
+    "start": "node server.mjs",
+    "start:local": "HOST=127.0.0.1 node server.mjs",
+    "start:porta": "PORT=8080 node server.mjs"
+  }
+}

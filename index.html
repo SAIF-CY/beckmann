@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beckmann — Móveis Odontológicos</title>
+  <meta name="description" content="Móveis odontológicos fabricados em Curitiba desde 2010. Mesas, gaveteiros, balcões e armários com pia, prontos para a rotina do consultório.">
+  <meta name="theme-color" content="#F4EFE6">
+  <script>
+    // Abertura 3D uma vez por sessão. Links com âncora entram direto na seção.
+    (function () {
+      try {
+        var key = 'beckmann-intro-v1';
+        if (!sessionStorage.getItem(key) && !location.hash) {
+          sessionStorage.setItem(key, '1');
+          location.replace('abertura.html');
+        }
+
+        var transitionKey = 'beckmann-intro-transition';
+        if (sessionStorage.getItem(transitionKey) === '1') {
+          sessionStorage.removeItem(transitionKey);
+          document.documentElement.classList.add('transition-arrival');
+        }
+      } catch (error) {}
+    })();
+  </script>
+  <meta property="og:title" content="Beckmann — Móveis Odontológicos">
+  <meta property="og:description" content="Precisão que acompanha o cuidado. Móveis para consultórios e clínicas, fabricados desde 2010 em Curitiba.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 3 36 12v16L20 37 4 28V12Z' fill='%2318222E'/%3E%3Cpath d='M20 3 36 12 20 21 4 12Z' fill='%23A67B4F'/%3E%3Cpath d='M20 21 36 12v16L20 37Z' fill='%232E5A78'/%3E%3Cpath d='M20 21 4 12v16l16 9Z' fill='%23A7C6DA'/%3E%3Cpath d='M20 3 36 12v16L20 37 4 28V12Z' fill='none' stroke='%2318222E' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E" sizes="any">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="assets/clinica-hero.jpg" fetchpriority="high">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <script>
+    document.documentElement.classList.remove('no-js');
+    document.documentElement.classList.add('js');
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="produtos.js"></script>
+  <script defer src="catalogo.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="page-veil" aria-hidden="true"></div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+
+  <nav class="section-nav" aria-label="Seções da página">
+    <a href="#inicio" data-section-link="inicio"><span class="section-nav__label">Início</span><span class="section-nav__line" aria-hidden="true"></span></a>
+    <a href="#manifesto" data-section-link="manifesto"><span class="section-nav__label">Beckmann</span><span class="section-nav__line" aria-hidden="true"></span></a>
+    <a href="#materialidade" data-section-link="materialidade"><span class="section-nav__label">Materiais</span><span class="section-nav__line" aria-hidden="true"></span></a>
+    <a href="#colecoes" data-section-link="colecoes"><span class="section-nav__label">Linhas</span><span class="section-nav__line" aria-hidden="true"></span></a>
+    <a href="#catalogo" data-section-link="catalogo"><span class="section-nav__label">Catálogo</span><span class="section-nav__line" aria-hidden="true"></span></a>
+    <a href="#processo" data-section-link="processo"><span class="section-nav__label">Processo</span><span class="section-nav__line" aria-hidden="true"></span></a>
+    <a href="#atelie" data-section-link="atelie"><span class="section-nav__label">Fábrica</span><span class="section-nav__line" aria-hidden="true"></span></a>
+    <a href="#duvidas" data-section-link="duvidas"><span class="section-nav__label">Dúvidas</span><span class="section-nav__line" aria-hidden="true"></span></a>
+    <a href="#depoimento" data-section-link="depoimento"><span class="section-nav__label">Depoimentos</span><span class="section-nav__line" aria-hidden="true"></span></a>
+    <a href="#contato" data-section-link="contato"><span class="section-nav__label">Contato</span><span class="section-nav__line" aria-hidden="true"></span></a>
+  </nav>
+
+  <!-- ============================================================
+       CABEÇALHO — marca Beckmann
+       ============================================================ -->
+  <header class="masthead" data-header>
+    <div class="masthead__inner">
+      <a class="wordmark" href="#inicio" aria-label="Beckmann Móveis Odontológicos, voltar ao início" translate="no">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" role="img">
+            <path d="M20 3 36 12v16L20 37 4 28V12Z" fill="#18222E"/>
+            <path d="M20 3 36 12 20 21 4 12Z" fill="#A67B4F"/>
+            <path d="M20 21 36 12v16L20 37Z" fill="#2E5A78"/>
+            <path d="M20 21 4 12v16l16 9Z" fill="#A7C6DA"/>
+            <path d="M20 3 36 12v16L20 37 4 28V12Z" fill="none" stroke="#18222E" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="wordmark__text">
+          <span class="wordmark__name">beckmann<sup>®</sup></span>
+          <span class="wordmark__meta">móveis odontológicos · desde 2010</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#colecoes">Linhas</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#atelie">Fábrica</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <a class="masthead__cta" href="#contato">
+        Solicitar orçamento
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-mobile" data-menu-toggle>
+        <span class="menu-toggle__line"></span>
+        <span class="menu-toggle__line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menu mobile em tela cheia -->
+  <div class="mobile-menu" id="menu-mobile" data-menu hidden>
+    <nav class="mobile-menu__nav" aria-label="Navegação mobile">
+      <a href="#manifesto">Beckmann</a>
+      <a href="#colecoes">Linhas</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#processo">Processo</a>
+      <a href="#atelie">Fábrica</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <span>Xaxim — Curitiba/PR</span>
+      <a href="https://wa.me/5541996072177" target="_blank" rel="noopener">(41) 99607-2177</a>
+      <a href="mailto:vendas@moveisbeckmann.com">vendas@moveisbeckmann.com</a>
+    </div>
+  </div>
+
+  <main id="conteudo">
+    <!-- ============================================================
+         HERO
+         ============================================================ -->
+    <section id="inicio" class="hero" aria-labelledby="hero-title">
+      <div class="shell hero__grid">
+        <div class="hero__copy">
+          <p class="kicker" data-hero-fade>Móveis odontológicos · Curitiba · desde 2010</p>
+
+          <h1 id="hero-title" class="display hero__title">
+            <span class="line"><span data-hero-line>Precisão</span></span>
+            <span class="line"><span data-hero-line>que acompanha</span></span>
+            <span class="line"><span data-hero-line>o <em>cuidado</em>.</span></span>
+          </h1>
+
+          <p class="hero__lede" data-hero-fade>
+            Mesas, gaveteiros, balcões e armários com pia desenhados para a rotina
+            clínica. Fabricação própria, entrega montada e atendimento em todo o Brasil.
+          </p>
+
+          <div class="hero__actions" data-hero-fade>
+            <a class="button" href="#catalogo">Ver catálogo</a>
+            <a class="link-underline" href="#manifesto">Conhecer a Beckmann</a>
+          </div>
+        </div>
+
+        <figure class="hero__figure" data-hero-fade>
+          <img
+            src="assets/clinica-hero.jpg"
+            alt="Consultório odontológico moderno com cadeira odontológica e gabinetes claros"
+            width="1600" height="2400" fetchpriority="high" decoding="async">
+          <figcaption>Consultório equipado com móveis Beckmann</figcaption>
+        </figure>
+      </div>
+
+      <div class="shell hero__foot">
+        <span>01 — Beckmann</span>
+        <span>Móveis para consultórios e clínicas</span>
+        <a href="#manifesto" class="scroll-cue" aria-label="Descer para a história da Beckmann">
+          Descer
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         A BECKMANN — quem somos
+         ============================================================ -->
+    <section id="manifesto" class="manifesto section" aria-labelledby="manifesto-title">
+      <div class="shell">
+        <div class="manifesto__grid">
+          <div class="manifesto__aside">
+            <p class="kicker">02 — A Beckmann</p>
+            <span class="vertical-note">Desde 2010 · Curitiba/PR</span>
+          </div>
+
+          <div class="manifesto__body">
+            <h2 id="manifesto-title" class="display display--lg" data-reveal>
+              O móvel do consultório<br><em>trabalha com você.</em>
+            </h2>
+
+            <div class="manifesto__cols">
+              <p data-reveal>
+                A Beckmann nasceu em 2010, em Curitiba, com uma ideia simples: o móvel
+                clínico precisa acompanhar a rotina de quem cuida. Cada mesa, gaveta,
+                pia e rodízio é pensado para o gesto do atendimento.
+              </p>
+
+              <blockquote class="pull-quote" data-reveal style="--reveal-delay: 120ms">
+                Não vendemos apenas móveis. Organizamos o espaço onde o cuidado acontece.
+              </blockquote>
+
+              <p data-reveal style="--reveal-delay: 80ms">
+                Produzimos em MDF BP, com acabamento TX, ferragens importadas e corrediças
+                telescópicas. Nossos móveis seguem as exigências da vigilância sanitária e
+                chegam montados, prontos para uso.
+              </p>
+            </div>
+
+            <ul class="manifesto__stats" data-reveal style="--reveal-delay: 160ms">
+              <li><strong>2010</strong><span>Ano de fundação</span></li>
+              <li><strong>100%</strong><span>Fabricação própria</span></li>
+              <li><strong>PR</strong><span>Curitiba · Xaxim</span></li>
+              <li><strong>Montado</strong><span>Entrega pronta para uso</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faixa de linhas e atributos -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span>Beckmann Light</span><i>·</i>
+          <span>Beckmann Office</span><i>·</i>
+          <span>Beckmann Prime</span><i>·</i>
+          <span>Beckmann Reception</span><i>·</i>
+          <span>MDF BP</span><i>·</i>
+          <span>Acabamento TX</span><i>·</i>
+          <span>Ferragens importadas</span><i>·</i>
+          <span>Entrega montada</span><i>·</i>
+        </div>
+        <div class="marquee__group">
+          <span>Beckmann Light</span><i>·</i>
+          <span>Beckmann Office</span><i>·</i>
+          <span>Beckmann Prime</span><i>·</i>
+          <span>Beckmann Reception</span><i>·</i>
+          <span>MDF BP</span><i>·</i>
+          <span>Acabamento TX</span><i>·</i>
+          <span>Ferragens importadas</span><i>·</i>
+          <span>Entrega montada</span><i>·</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         MATERIAIS — reveal escuro → luz
+         ============================================================ -->
+    <section id="materialidade" class="reveal-dark" aria-labelledby="materialidade-title">
+      <div class="reveal-dark__sticky">
+        <div class="reveal-dark__media">
+          <img
+            src="assets/oficina-escura.jpg"
+            alt="Textura de madeira escura, matéria-prima dos móveis Beckmann"
+            width="1600" height="2400" loading="lazy" decoding="async">
+        </div>
+
+        <div class="reveal-dark__veil" data-reveal-veil>
+          <div class="reveal-dark__veil-inner">
+            <p class="kicker kicker--light">03 — Materiais</p>
+            <h2 id="materialidade-title" class="display display--lg">
+              Todo móvel<br><em>começa no escuro.</em>
+            </h2>
+            <span class="reveal-dark__hint">Continue a rolar</span>
+          </div>
+        </div>
+
+        <div class="reveal-dark__after" data-reveal-after>
+          <p class="kicker kicker--light">Da matéria ao uso</p>
+          <p class="display display--md">A luz revela o acabamento.<br><em>O uso revela a qualidade.</em></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         LINHAS — famílias da marca
+         ============================================================ -->
+    <section id="colecoes" class="collections section" aria-labelledby="colecoes-title">
+      <div class="shell">
+        <div class="section-head section-head--split">
+          <p class="kicker">04 — Linhas</p>
+          <h2 id="colecoes-title" class="display display--md" data-reveal>
+            Seis linhas.<br><em>Uma mesma precisão.</em>
+          </h2>
+        </div>
+
+        <div class="collections__layout">
+          <div class="collections__list">
+            <a class="collection" href="#catalogo"
+               data-collection
+               data-image="assets/produtos/mesa-auxiliar-3-gavetas.webp"
+               data-caption="Beckmann Light — Mesa Auxiliar 3 Gavetas"
+               aria-label="Ver produtos da linha Beckmann Light no catálogo">
+              <span class="collection__index">01</span>
+              <span class="collection__name">Beckmann Light</span>
+              <span class="collection__material">Mesas · gaveteiros · mobilidade</span>
+              <img class="collection__thumb" src="assets/produtos/mesa-auxiliar-3-gavetas.webp" alt="" width="300" height="300" loading="lazy" decoding="async">
+              <span class="collection__arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a class="collection" href="#catalogo"
+               data-collection
+               data-image="assets/produtos/balcao-5-gavetas.webp"
+               data-caption="Beckmann Office — Balcão 5 Gavetas e Porta"
+               aria-label="Ver produtos da linha Beckmann Office no catálogo">
+              <span class="collection__index">02</span>
+              <span class="collection__name">Beckmann Office</span>
+              <span class="collection__material">Recepção · salas de apoio</span>
+              <img class="collection__thumb" src="assets/produtos/balcao-5-gavetas.webp" alt="" width="300" height="300" loading="lazy" decoding="async">
+              <span class="collection__arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a class="collection" href="#catalogo"
+               data-collection
+               data-image="assets/produtos/armario-triplo-com-pia.webp"
+               data-caption="Beckmann Prime — Armário Triplo com Pia"
+               aria-label="Ver produtos da linha Beckmann Prime no catálogo">
+              <span class="collection__index">03</span>
+              <span class="collection__name">Beckmann Prime</span>
+              <span class="collection__material">Presença · acabamento</span>
+              <img class="collection__thumb" src="assets/produtos/armario-triplo-com-pia.webp" alt="" width="300" height="300" loading="lazy" decoding="async">
+              <span class="collection__arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a class="collection" href="#catalogo"
+               data-collection
+               data-image="assets/produtos/balcao-2-portas.webp"
+               data-caption="Beckmann Reception — Balcão 2 Portas"
+               aria-label="Ver produtos da linha Beckmann Reception no catálogo">
+              <span class="collection__index">04</span>
+              <span class="collection__name">Beckmann Reception</span>
+              <span class="collection__material">A primeira impressão</span>
+              <img class="collection__thumb" src="assets/produtos/balcao-2-portas.webp" alt="" width="300" height="300" loading="lazy" decoding="async">
+              <span class="collection__arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="collections__preview" aria-hidden="true">
+            <img
+              src="assets/produtos/mesa-auxiliar-3-gavetas.webp"
+              alt="" width="700" height="700" loading="lazy" decoding="async"
+              data-collection-image>
+            <span class="collections__caption" data-collection-caption>Beckmann Light — Mesa Auxiliar 3 Gavetas</span>
+          </div>
+        </div>
+
+        <p class="collections__note" data-reveal>
+          Também compõem a marca as linhas <strong>Beckmann Acessórios</strong> e
+          <strong>Beckmann Complementos</strong> — peças que completam a rotina clínica.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CATÁLOGO — gerado a partir de produtos.js
+         ============================================================ -->
+    <section id="catalogo" class="catalog section" aria-labelledby="catalogo-title">
+      <div class="shell">
+        <div class="section-head section-head--split">
+          <p class="kicker">05 — Catálogo</p>
+          <div>
+            <h2 id="catalogo-title" class="display display--md" data-reveal>
+              Peças para<br><em>a rotina clínica.</em>
+            </h2>
+            <p class="catalog__intro" data-reveal>
+              Filtre por categoria ou busque pelo produto. Cada peça chega montada,
+              com especificações pensadas para o consultório.
+            </p>
+          </div>
+        </div>
+
+        <div class="catalog__toolbar" data-reveal>
+          <div class="catalog__filters" data-catalog-filters role="group" aria-label="Filtrar produtos por categoria"></div>
+          <div class="catalog__controls">
+            <label class="catalog__search">
+              <span class="sr-only">Buscar produto</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input type="search" placeholder="Buscar produto…" data-catalog-search>
+            </label>
+          </div>
+        </div>
+
+        <div class="catalog__meta">
+          <span data-catalog-count>0 produtos</span>
+          <span>Preços de referência · consulte condições atualizadas</span>
+        </div>
+
+        <div class="catalog__grid" data-catalog-grid></div>
+
+        <noscript>
+          <div class="catalog__empty">
+            <p>Para navegar pelo catálogo completo, ative o JavaScript ou acesse a <a href="https://www.magaluempresas.com.br/lojista/moveisbeckmann" target="_blank" rel="noopener">loja online da Beckmann na Magalu</a> ou o <a href="https://perfil.mercadolivre.com.br/BECKMANNM%C3%93VEIS" target="_blank" rel="noopener">perfil da Beckmann no Mercado Livre</a>.</p>
+          </div>
+        </noscript>
+
+        <div class="catalog__empty" data-catalog-empty hidden>
+          <p>Nenhum produto encontrado com esses filtros.</p>
+          <button type="button" class="link-underline" data-catalog-reset>Limpar filtros</button>
+        </div>
+
+        <div class="catalog__foot">
+          <button class="button button--ghost" type="button" data-catalog-more hidden>Carregar mais produtos</button>
+          <div class="catalog__stores">
+            <a class="link-underline" href="https://www.magaluempresas.com.br/lojista/moveisbeckmann" target="_blank" rel="noopener">Magalu ↗</a>
+            <a class="link-underline" href="https://perfil.mercadolivre.com.br/BECKMANNM%C3%93VEIS" target="_blank" rel="noopener">Mercado Livre ↗</a>
+          </div>
+        </div>
+
+        <p class="catalog__note">
+          O catálogo cresce junto com a Beckmann. Novos produtos são adicionados
+          regularmente — se não encontrar o que procura, fale com a equipe.
+        </p>
+      </div>
+
+      <dialog class="product-dialog" data-product-dialog aria-labelledby="product-dialog-title">
+        <button class="product-dialog__close" type="button" data-product-close aria-label="Fechar detalhes do produto">×</button>
+        <div class="product-dialog__grid">
+          <div class="product-dialog__media"><img alt="" data-product-dialog-image></div>
+          <div class="product-dialog__body">
+            <p class="kicker" data-product-dialog-line></p>
+            <h3 id="product-dialog-title" class="product-dialog__name" data-product-dialog-name></h3>
+            <p class="product-dialog__desc" data-product-dialog-desc></p>
+            <ul class="product-dialog__specs" data-product-dialog-specs></ul>
+            <div class="product-dialog__price">
+              <span data-product-dialog-price></span>
+              <span data-product-dialog-pix></span>
+            </div>
+            <div class="product-dialog__actions">
+              <button class="button" type="button" data-product-dialog-quote>Solicitar orçamento</button>
+              <a class="link-underline" href="#" data-product-dialog-link target="_blank" rel="noopener" hidden>Ver na loja online ↗</a>
+            </div>
+          </div>
+        </div>
+      </dialog>
+    </section>
+
+    <!-- ============================================================
+         PROCESSO
+         ============================================================ -->
+    <section id="processo" class="process section" aria-labelledby="processo-title">
+      <div class="shell">
+        <div class="section-head section-head--split">
+          <p class="kicker">06 — Processo</p>
+          <h2 id="processo-title" class="display display--md" data-reveal>
+            Do primeiro contato<br><em>à entrega montada.</em>
+          </h2>
+        </div>
+
+        <div class="process__track">
+          <div class="process__line" aria-hidden="true"><span data-process-line></span></div>
+          <ol class="process__steps">
+            <li class="process__step" data-reveal>
+              <span class="process__num">01</span>
+              <h3>Escuta</h3>
+              <p>Entendemos a rotina, o espaço e os equipamentos do consultório.</p>
+              <span class="process__time">Primeiro contato</span>
+            </li>
+            <li class="process__step" data-reveal style="--reveal-delay: 100ms">
+              <span class="process__num">02</span>
+              <h3>Projeto</h3>
+              <p>Definimos módulos, medidas, acabamento e a melhor combinação para o espaço.</p>
+              <span class="process__time">Orçamento</span>
+            </li>
+            <li class="process__step" data-reveal style="--reveal-delay: 200ms">
+              <span class="process__num">03</span>
+              <h3>Fabricação</h3>
+              <p>Produzimos em MDF BP, com ferragens importadas e conferência peça a peça.</p>
+              <span class="process__time">Fábrica própria</span>
+            </li>
+            <li class="process__step" data-reveal style="--reveal-delay: 300ms">
+              <span class="process__num">04</span>
+              <h3>Entrega</h3>
+              <p>O móvel chega montado, pronto para uso. A equipe acompanha a instalação.</p>
+              <span class="process__time">Pronto para usar</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CITAÇÃO COM PARALLAX
+         ============================================================ -->
+    <section class="parallax-quote" aria-labelledby="parallax-quote-title">
+      <h2 id="parallax-quote-title" class="sr-only">Higiene e projeto</h2>
+      <div class="parallax-quote__media" data-parallax-bg>
+        <img
+          src="assets/madeira-textura.jpg"
+          alt="" width="1600" height="1067" loading="lazy" decoding="async">
+      </div>
+      <div class="parallax-quote__content shell">
+        <p class="kicker kicker--light">Projeto</p>
+        <blockquote data-reveal>
+          <p class="display">A higiene não é um detalhe.<br><em>É projeto.</em></p>
+        </blockquote>
+        <a class="link-underline" href="#atelie" data-reveal style="--reveal-delay: 120ms">Conhecer a fábrica</a>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FÁBRICA
+         ============================================================ -->
+    <section id="atelie" class="atelier section" aria-labelledby="atelie-title">
+      <div class="shell atelier__grid">
+        <div class="atelier__media">
+          <img
+            src="assets/oficina-principal.jpg"
+            alt="Marceneiro trabalhando a madeira na fábrica Beckmann"
+            width="1200" height="1500" loading="lazy" decoding="async">
+          <img
+            class="atelier__inset"
+            src="assets/oficina-detalhe.jpg"
+            alt="Detalhe da madeira natural usada nos móveis Beckmann"
+            width="700" height="700" loading="lazy" decoding="async">
+        </div>
+
+        <div class="atelier__copy">
+          <p class="kicker">07 — Fábrica</p>
+          <h2 id="atelie-title" class="display display--md" data-reveal>
+            Fabricação própria,<br><em>do início ao fim.</em>
+          </h2>
+          <p data-reveal>
+            Desde 2010, a Beckmann produz móveis para consultórios e clínicas em Curitiba.
+            A mesma equipe acompanha o projeto, a produção e a entrega — e responde pelo
+            que sai daqui.
+          </p>
+          <p data-reveal style="--reveal-delay: 100ms">
+            Trabalhamos com MDF BP, acabamento TX, ferragens importadas e corrediças
+            telescópicas. Cada peça é conferida antes de sair montada.
+          </p>
+
+          <ul class="atelier__values" data-reveal style="--reveal-delay: 160ms">
+            <li>MDF BP e acabamento TX</li>
+            <li>Ferragens importadas</li>
+            <li>Conformidade com a vigilância sanitária</li>
+            <li>Entrega montada</li>
+          </ul>
+
+          <a class="link-underline" href="#contato" data-reveal style="--reveal-delay: 220ms">Falar com a Beckmann</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         DÚVIDAS
+         ============================================================ -->
+    <section id="duvidas" class="faq section" aria-labelledby="duvidas-title">
+      <div class="shell">
+        <div class="section-head section-head--split">
+          <p class="kicker">08 — Dúvidas</p>
+          <div>
+            <h2 id="duvidas-title" class="display display--md" data-reveal>
+              Perguntas<br><em>frequentes.</em>
+            </h2>
+            <p class="faq__intro" data-reveal>
+              As respostas que ajudam a decidir. Se ficar algo em aberto, a equipe
+              responde pelo WhatsApp.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq__list" data-reveal>
+          <details class="faq__item">
+            <summary><span>Os móveis chegam montados?</span><i aria-hidden="true">+</i></summary>
+            <div class="faq__answer"><p>Sim. A maior parte do catálogo é enviada montada e pronta para uso. Modelos sob medida são instalados pela nossa equipe.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span>Vocês fazem projetos sob medida?</span><i aria-hidden="true">+</i></summary>
+            <div class="faq__answer"><p>Sim. Adaptamos medidas, módulos, cores e a combinação de gavetas, portas e pias ao espaço disponível no consultório.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span>Qual é o prazo de entrega?</span><i aria-hidden="true">+</i></summary>
+            <div class="faq__answer"><p>Depende do modelo e da personalização. Consulte a equipe pelo WhatsApp para confirmar disponibilidade e prazo para a sua região.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span>Os móveis seguem as normas da vigilância sanitária?</span><i aria-hidden="true">+</i></summary>
+            <div class="faq__answer"><p>Sim. Trabalhamos com MDF BP, acabamento TX e componentes adequados à rotina de clínicas e consultórios.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span>Como funciona o pagamento?</span><i aria-hidden="true">+</i></summary>
+            <div class="faq__answer"><p>Aceitamos Pix com desconto, cartão em até 10x sem juros e boleto. As condições são confirmadas no orçamento.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span>Vocês entregam em todo o Brasil?</span><i aria-hidden="true">+</i></summary>
+            <div class="faq__answer"><p>Sim. O frete é calculado por estado, com condições promocionais de frete grátis para SP, PR, SC e RS. Consulte a equipe para o seu endereço.</p></div>
+          </details>
+        </div>
+
+        <a class="link-underline faq__all" href="#contato" data-reveal>Ficou alguma dúvida? Fale com a equipe</a>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         DEPOIMENTOS — avaliações reais do Google
+         ============================================================ -->
+    <section id="depoimento" class="testimonial section" aria-labelledby="depoimento-title">
+      <div class="shell">
+        <p class="kicker">09 — Depoimentos</p>
+        <h2 id="depoimento-title" class="sr-only">Depoimentos de clientes</h2>
+
+        <div class="testimonial__grid" data-reveal>
+          <div class="testimonial__stage">
+            <div class="testimonial__stars" aria-label="Avaliação 5 de 5 estrelas">★★★★★</div>
+            <blockquote class="testimonial__quote" aria-live="polite">
+              <p data-testimonial-text>“Fui muito bem atendida pelo vendedor desde o primeiro contato via WhatsApp. O mesmo me tirou todas as dúvidas com a maior paciência do mundo. Os móveis chegaram muito rápido e bem embalados. Super recomendo e parabenizo pelo atendimento e qualidade do mobiliário.”</p>
+            </blockquote>
+
+            <div class="testimonial__author">
+              <span class="testimonial__monogram" aria-hidden="true">B</span>
+              <div>
+                <cite data-testimonial-name>Cliente verificado</cite>
+                <span data-testimonial-role>Google · 2022</span>
+                <span data-testimonial-location>5,0 · avaliação verificada</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial__nav" aria-label="Escolher depoimento">
+            <button class="testimonial__tab is-active" type="button" data-testimonial-tab="0" aria-pressed="true" aria-label="Ver depoimento de 2022">
+              <span class="testimonial__tab-num">01</span>
+              <span class="testimonial__tab-body">
+                <span class="testimonial__tab-name">Atendimento e entrega</span>
+                <span class="testimonial__tab-role">Google · 2022</span>
+              </span>
+              <span class="testimonial__tab-line" aria-hidden="true"></span>
+            </button>
+
+            <button class="testimonial__tab" type="button" data-testimonial-tab="1" aria-pressed="false" aria-label="Ver depoimento de 2024">
+              <span class="testimonial__tab-num">02</span>
+              <span class="testimonial__tab-body">
+                <span class="testimonial__tab-name">Qualidade dos móveis</span>
+                <span class="testimonial__tab-role">Google · 2024</span>
+              </span>
+              <span class="testimonial__tab-line" aria-hidden="true"></span>
+            </button>
+
+            <a class="testimonial__link link-underline" href="https://www.google.com/maps/place?q=place_id:ChIJtxq4uFj73JQRovSNPYiCGuw" target="_blank" rel="noopener">Ver avaliações no Google ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONTATO / CTA — handoff para WhatsApp
+         ============================================================ -->
+    <section id="contato" class="cta" aria-labelledby="cta-title">
+      <span class="cta__mark" aria-hidden="true">B</span>
+
+      <div class="shell cta__grid">
+        <div class="cta__copy">
+          <p class="kicker kicker--light">10 — Contato</p>
+          <h2 id="cta-title" class="display display--xl">
+            <span class="line"><span data-reveal>Vamos equipar</span></span>
+            <span class="line"><span data-reveal style="--reveal-delay: 90ms">o seu</span></span>
+            <span class="line"><span data-reveal style="--reveal-delay: 180ms"><em>consultório.</em></span></span>
+          </h2>
+          <p class="cta__lede" data-reveal style="--reveal-delay: 260ms">
+            Conte o que precisa. A equipe responde com um orçamento e os próximos passos.
+          </p>
+
+          <div class="cta__contact" data-reveal style="--reveal-delay: 320ms">
+            <a href="https://wa.me/5541996072177" target="_blank" rel="noopener">WhatsApp (41) 99607-2177</a>
+            <a href="tel:+554141011340">(41) 4101-1340</a>
+            <a href="mailto:vendas@moveisbeckmann.com">vendas@moveisbeckmann.com</a>
+            <span>R. Emb. José Carlos de Macedo Soares, 391 — Xaxim, Curitiba/PR</span>
+          </div>
+
+          <p class="cta__note" data-reveal style="--reveal-delay: 380ms">
+            Atendemos todo o Brasil. Frete grátis para SP, PR, SC e RS em condições
+            promocionais. Visitas à fábrica com agendamento.
+          </p>
+        </div>
+
+        <form class="cta__form" data-contact-form data-whatsapp="5541996072177" novalidate>
+          <div class="field">
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Como podemos chamar você…" required>
+          </div>
+
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="voce@exemplo.com…" required>
+          </div>
+
+          <div class="field">
+            <label for="telefone">WhatsApp</label>
+            <input id="telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" required>
+          </div>
+
+          <div class="field">
+            <label for="projeto">Conte sobre o consultório</label>
+            <textarea id="projeto" name="projeto" rows="4" autocomplete="off" placeholder="Produtos, medidas, prazo…" required></textarea>
+          </div>
+
+          <button class="button button--light" type="submit">Enviar pelo WhatsApp</button>
+          <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <a class="to-top" href="#inicio" aria-label="Voltar ao topo" data-to-top>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg>
+  </a>
+
+  <a class="whatsapp-float"
+     href="https://wa.me/5541996072177?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Beckmann%20e%20gostaria%20de%20falar%20com%20um%20consultor."
+     target="_blank" rel="noopener"
+     aria-label="Falar com a Beckmann pelo WhatsApp">
+    <svg class="whatsapp-float__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.11.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.39c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.69 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.57.12-.17.25-.65.8-.8.96-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.57-1.37-.78-1.88-.21-.5-.42-.43-.57-.44l-.48-.01c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.28Z"/>
+    </svg>
+    <span class="whatsapp-float__label">WhatsApp</span>
+  </a>
+
+  <!-- ============================================================
+       RODAPÉ
+       ============================================================ -->
+  <footer class="footer">
+    <div class="shell">
+      <div class="footer__manifesto">
+        <p class="display" data-reveal>Móveis para cuidar<br><em>de quem cuida.</em></p>
+      </div>
+
+      <div class="footer__grid">
+        <div class="footer__col footer__col--brand">
+          <a class="footer__brand" href="#inicio" aria-label="Beckmann, voltar ao início" translate="no">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" role="img">
+                <path d="M20 3 36 12v16L20 37 4 28V12Z" fill="#18222E"/>
+                <path d="M20 3 36 12 20 21 4 12Z" fill="#A67B4F"/>
+                <path d="M20 21 36 12v16L20 37Z" fill="#2E5A78"/>
+                <path d="M20 21 4 12v16l16 9Z" fill="#A7C6DA"/>
+                <path d="M20 3 36 12v16L20 37 4 28V12Z" fill="none" stroke="#18222E" stroke-width="1.4" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span>
+              <span class="footer__wordmark">beckmann<sup>®</sup></span>
+              <span class="footer__meta">móveis odontológicos · desde 2010</span>
+            </span>
+          </a>
+        </div>
+
+        <nav class="footer__col" aria-label="Navegação do rodapé">
+          <h3>Navegue</h3>
+          <a href="#colecoes">Linhas</a>
+          <a href="#catalogo">Catálogo</a>
+          <a href="#processo">Processo</a>
+          <a href="#atelie">Fábrica</a>
+          <a href="#duvidas">Dúvidas</a>
+          <a href="#contato">Contato</a>
+        </nav>
+
+        <div class="footer__col">
+          <h3>Visite</h3>
+          <span>R. Emb. José Carlos de Macedo Soares, 391</span>
+          <span>Xaxim — Curitiba/PR, 81810-260</span>
+          <span>Seg–Sex, 9h–18h · Sáb, 9h–12h</span>
+          <a href="https://www.google.com/maps/place?q=place_id:ChIJtxq4uFj73JQRovSNPYiCGuw" target="_blank" rel="noopener">Como chegar ↗</a>
+        </div>
+
+        <div class="footer__col">
+          <h3>Fale</h3>
+          <a href="https://wa.me/5541996072177" target="_blank" rel="noopener">WhatsApp (41) 99607-2177</a>
+          <a href="tel:+554141011340">(41) 4101-1340</a>
+          <a href="mailto:vendas@moveisbeckmann.com">vendas@moveisbeckmann.com</a>
+          <a href="https://www.instagram.com/beckmannmoveis" target="_blank" rel="noopener">Instagram ↗</a>
+          <a href="https://www.facebook.com/beckmannmoveis" target="_blank" rel="noopener">Facebook ↗</a>
+          <a href="https://www.magaluempresas.com.br/lojista/moveisbeckmann" target="_blank" rel="noopener">Loja online (Magalu) ↗</a>
+          <a href="https://perfil.mercadolivre.com.br/BECKMANNM%C3%93VEIS" target="_blank" rel="noopener">Mercado Livre ↗</a>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 Beckmann Móveis Odontológicos</span>
+        <span>CNPJ 12.760.333/0001-06</span>
+        <a href="#inicio">Voltar ao topo ↑</a>
+      </div>
+
+      <div class="footer__mark" aria-hidden="true" translate="no">beckmann</div>
+    </div>
+  </footer>
+</body>
+</html>
