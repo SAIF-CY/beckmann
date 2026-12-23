@@ -241,7 +241,7 @@ const est=new T.Scene();est.background=cor('#1c1a17');
 cena.environment=new T.PMREMGenerator(R).fromScene(est,.04).texture;
 
 const mat=(c,r=.5,m=0,e=.35)=>new T.MeshStandardMaterial({color:cor(c),roughness:r,metalness:m,envMapIntensity:e});
-const laca=mat('#e9e8e4',.34), interno=mat('#312f2c',.7,0,.03), tampo=mat('#f1efea',.2,0,.5);
+const laca=mat('#e9e8e4',.34), interno=mat('#e9e8e4',.5,0,.03), tampo=mat('#f1efea',.2,0,.5);
 const inox=mat('#d5d5d3',.22,1,1.2), cromo=mat('#cfd1d3',.05,1,1.5), latao=mat('#b8915a',.28,1,1);
 const escuro=mat('#191715',.5);
 
@@ -298,23 +298,26 @@ add(new T.CircleGeometry(.65,64),mat('#9b9994',.03,1,1.0),.45,2.95,-.72);
 add(new T.TorusGeometry(.655,.016,12,80),latao,.45,2.95,-.71);
 
 // ---------- Móvel (105 x 53 x 85 cm) ----------
-cx(2.2,.18,1,laca,0,.09,-.02);
-cx(2.29,.05,1.11,interno,0,.205,0);
-cx(2.29,1.63,.04,interno,0,1.025,-.535);
-[-1.125,1.125].forEach(x=>cx(.04,1.63,1.11,interno,x,1.025,0));
-[-1.16,1.16].forEach(x=>cx(.02,1.65,1.11,laca,x,1.025,0));
+cx(1.65,.18,.9,laca,0,.09,-.06);
+cx(2.09,.05,1.11,interno,0,.205,0);
+cx(2.09,1.63,.04,interno,0,1.025,-.535);
+[-1.025,1.025].forEach(x=>cx(.04,1.63,1.11,interno,x,1.025,0));
+[-1.06,1.06].forEach(x=>cx(.02,1.65,1.11,laca,x,1.025,0));
 const divisoria=interno.clone();divisoria.transparent=true;
-cx(.05,1.6,1.08,divisoria,0,1.025,0);
-cx(1.1,.03,1.06,interno,-.56,1.36,-.01);
-[1.57,1.07].forEach(y=>cx(1.1,.03,1.06,interno,.56,y,-.01));
-cx(2.29,.08,.04,laca,0,1.8,.54);
+cx(.06,1.6,1.08,divisoria,0,1.025,0);
+// prateleiras como na foto: 1 à esquerda (meio), 2 à direita (1/4 e 2/3 da altura)
+cx(.99,.03,1.06,interno,-.52,1.02,-.01);
+[1.34,.84].forEach(y=>cx(.99,.03,1.06,interno,.52,y,-.01));
+cx(2.1,.08,.04,laca,0,1.8,.54);
 // tampo com cuba redonda à esquerda e frontão baixo no fundo
 const s=new T.Shape();
-s.moveTo(-1.17,-.58);s.lineTo(1.17,-.58);s.lineTo(1.17,.58);s.lineTo(-1.17,.58);
+{const a=1.17,b=.58,f=.1,t=.03;
+s.moveTo(-a+t,-b);s.lineTo(a-t,-b);s.quadraticCurveTo(a,-b,a,-b+t);s.lineTo(a,b-f);s.quadraticCurveTo(a,b,a-f,b);
+s.lineTo(-a+f,b);s.quadraticCurveTo(-a,b,-a,b-f);s.lineTo(-a,-b+t);s.quadraticCurveTo(-a,-b,-a+t,-b);}
 const furo=new T.Path();furo.absarc(-.55,-.1,.32,0,Math.PI*2,true);s.holes.push(furo);
 const bancada=add(new T.ExtrudeGeometry(s,{depth:.07,bevelThickness:.02,bevelSize:.02,bevelSegments:4,curveSegments:48}),tampo,0,1.91,0);
 bancada.rotation.x=Math.PI/2;
-cx(2.36,.11,.05,tampo,0,1.99,-.58);
+add(macio(1.85,.14,.05,.024),tampo,0,2.0,-.56);
 const perfil=[[0,-.25],[.12,-.248],[.22,-.23],[.29,-.18],[.33,-.1],[.345,-.02],[.35,0],[.37,.008],[.4,.014]].map(p=>new T.Vector2(...p));
 const aco=mat('#a9abad',.3,1,1.1);aco.side=T.DoubleSide;
 aco.bumpMap=tela(256,(g,n)=>{g.fillStyle='#808080';g.fillRect(0,0,n,n);for(let i=0;i<500;i++){const v=110+Math.random()*50|0;g.fillStyle=`rgb(${v},${v},${v})`;g.fillRect(0,Math.random()*n,n,1)}});
@@ -322,9 +325,7 @@ aco.bumpMap.repeat.set(1,3);aco.bumpScale=.003;
 add(new T.LatheGeometry(perfil,72),aco,-.55,1.932,-.1);
 add(new T.TorusGeometry(.33,.012,10,72),inox,-.55,1.937,-.1).rotation.x=Math.PI/2;
 cil(.07,.012,inox,-.55,1.69,-.1);cil(.03,.014,escuro,-.55,1.693,-.1);
-cil(.036,.2,cromo,-.55,1.6,-.1);
-[1.66,1.52].forEach(y=>add(new T.TorusGeometry(.044,.011,10,24),cromo,-.55,y,-.1).rotation.x=Math.PI/2);
-add(new T.TubeGeometry(new T.CatmullRomCurve3([[0,0,0],[0,-.06,0],[0,-.1,-.04],[0,-.1,-.15],[0,-.1,-.45]].map(p=>new T.Vector3(...p))),24,.033,12),cromo,-.55,1.5,-.1);
+cil(.04,.1,mat('#2b2b2a',.5),-.55,1.63,-.1,cena,.032);
 // torneira de bica alta
 cil(.055,.07,cromo,-.62,1.965,-.46);
 add(new T.TubeGeometry(new T.CatmullRomCurve3([[0,0,0],[0,.36,0],[.01,.56,.06],[.04,.62,.18],[.07,.55,.3],[.07,.43,.34]].map(p=>new T.Vector3(...p))),80,.028,24),cromo,-.62,1.99,-.46);
@@ -340,9 +341,9 @@ const branco=mat('#eceae5',.4,0,.18);
 });
 // Portas lisas com puxador em arco cromado
 const portas=[-1,1].map(l=>{
-  const g=new T.Group();g.position.set(l*1.17,1.015,.575);cena.add(g);
-  cx(1.16,1.63,.045,laca,-l*.58,0,0,g);
-  const hx=-l*.9;
+  const g=new T.Group();g.position.set(l*1.07,1.015,.575);cena.add(g);
+  cx(1.06,1.63,.045,laca,-l*.53,0,0,g);
+  const hx=-l*.82;
   add(new T.TubeGeometry(new T.CatmullRomCurve3([[hx-.14,.6,.04],[hx-.08,.57,.075],[hx,.56,.085],[hx+.08,.57,.075],[hx+.14,.6,.04]].map(p=>new T.Vector3(...p))),24,.013,10),cromo,0,0,0,g);
   [-.62,.62].forEach(y=>cx(.13,.09,.03,inox,-l*.09,y,-.035,g));
   return{g,l};
