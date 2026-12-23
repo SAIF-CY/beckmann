@@ -75,7 +75,7 @@ body.stage-hold .stage__bar i{animation:stage-progress 3.5s linear forwards}
 canvas{display:block}
 #intro::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.06;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 #intro::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 22vmax rgba(10,6,2,.6)}
-#luz{position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none;background:radial-gradient(circle closest-side,#fff 0,#fff6e2 55%,transparent);transform:scale(0)}
+#luz{position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none;background:radial-gradient(circle closest-side,#fff 0,#fff6e2 55%,transparent);transform:scale(0);will-change:transform,opacity}
 #pular{position:absolute;z-index:2;right:clamp(1rem,3vw,1.5rem);bottom:clamp(1rem,3vw,1.5rem);padding:12px 18px;font:400 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#eadbb8;background:rgba(5,4,3,.18);border:1px solid rgba(234,219,184,.4);cursor:pointer;backdrop-filter:blur(8px);transition:background .3s,border-color .3s}
 #pular:hover{background:rgba(234,219,184,.12);border-color:rgba(234,219,184,.7)}
 #pular:focus-visible{outline:2px solid #eadbb8;outline-offset:4px}
@@ -360,11 +360,6 @@ const porc=tela(1024,(g,n)=>{
   g.strokeStyle='#958d82';g.lineWidth=3;g.strokeRect(0,0,n,n);
 });
 porc.encoding=T.sRGBEncoding;porc.repeat.set(20,13);piso.material.map=porc;piso.material.color.set('#4a4642');
-// microtextura da laca e do reboco
-const grao=tela(256,(g,n)=>{for(let i=0;i<n*n;i++){const v=118+Math.random()*20|0;g.fillStyle=`rgb(${v},${v},${v})`;g.fillRect(i%n,i/n|0,1,1)}});
-grao.repeat.set(4,4);
-[laca,tampo,branco].forEach(m=>{m.bumpMap=grao;m.bumpScale=.0012});
-
 const vidro=(c,o)=>{const m=mat(c,.04,0,1.3);m.transparent=true;m.opacity=o;return m};
 const louca=mat('#e8e3da',.18,0,.6),petala=mat('#f4f1ec',.6,0,.3),verde=mat('#2f4a28',.4,0,.3);
 const bola=(r,m,x,y,z,sx=1,sy=1,sz=1)=>{const o=add(new T.SphereGeometry(r,24,16),m,x,y,z);o.scale.set(sx,sy,sz);return o};
@@ -471,7 +466,7 @@ R.shadowMap.autoUpdate=false;
 let angulo=null,fq=0;
 function desenhar(){
   if(!isMobile&&portas[1].g.rotation.y!==angulo){angulo=portas[1].g.rotation.y;R.shadowMap.needsUpdate=true}
-  if(!isMobile&&(fq++&1)===0){
+  if(!isMobile&&(fq++&1)===0&&cam.position.z-1.1/Math.tan(cam.fov*Math.PI/360)>-1){
     camR.copy(cam);camR.position.y=-cam.position.y;camR.lookAt(mira.x,-mira.y,mira.z);
     if(cam.view&&cam.view.enabled){camR.view.offsetY=-cam.view.offsetY;camR.updateProjectionMatrix()}
     reflexo.visible=piso.visible=sombra.visible=facho.visible=false;
@@ -504,7 +499,7 @@ function quadro(agora){
   const d=antes===null?0:agora-antes;
   t=(agora-inicio)/1000;
   if(d>0){ema=ema*.9+Math.min(d,100)*.1;
-    if(++nq>24&&ema>27&&pr>.65){pr=Math.max(.65,pr*.88);R.setPixelRatio(pr);R.setSize(innerWidth,innerHeight);ema=16;nq=0}}
+    if(++nq>10&&ema>26&&pr>.65){pr=Math.max(.65,pr*.85);R.setPixelRatio(pr);R.setSize(innerWidth,innerHeight);ema=16;nq=0}}
   antes=agora;
   if(!loadingOff&&t>.18){loadingOff=true;loading.classList.add('oculto')}
   R.domElement.style.opacity=fase(t,0,isMobile?.7:1.1);
@@ -519,7 +514,7 @@ function quadro(agora){
   portas.forEach(p=>p.g.rotation.y=p.l*abre*1.85);
   principal.intensity=6.5*(.35+.65*fase(t,0,1.4));
   const acende=fase(t,4.9,5.9),clarao=fase(t,5.55,6.25);
-  luzes.forEach(p=>p.intensity=acende*acende*2.2);
+  luzes.forEach(p=>{p.visible=acende>0;p.intensity=acende*acende*2.2});
   poeira.rotation.y=t*.08;poeira.position.y=Math.sin(t*.7)*.06;
   brilho.material.opacity=acende;
   brilho.scale.set(.3+2.5*acende,.2+1.5*acende,1);
@@ -538,7 +533,17 @@ function tocar(){
   if(!rodando){rodando=true;requestAnimationFrame(quadro)}
 }
 R.domElement.style.opacity=0;
-setTimeout(()=>{R.compile(cena,cam);cam.position.set(0,1.1,dist*1.5);cam.lookAt(0,1.1,0);desenhar();requestAnimationFrame(()=>requestAnimationFrame(tocar))},60);
+setTimeout(()=>{
+  cena.traverse(o=>{if(o.isMesh&&o.castShadow){o.geometry.computeBoundingBox();const b=o.geometry.boundingBox;
+    if(Math.max(b.max.x-b.min.x,b.max.y-b.min.y,b.max.z-b.min.z)*Math.max(o.scale.x,o.scale.y,o.scale.z)<.12)o.castShadow=false}});
+  R.compile(cena,cam);cam.position.set(0,1.1,dist*1.5);cam.lookAt(0,1.1,0);desenhar();
+  luzes.forEach(p=>p.visible=false);desenhar();desenhar();
+  const gl=R.getContext();gl.finish();const t0=performance.now();
+  for(let i=0;i<4;i++)desenhar();
+  gl.finish();const ms=(performance.now()-t0)/4;
+  if(ms>20){pr=Math.max(.7,pr*Math.sqrt(17/ms));R.setPixelRatio(pr);R.setSize(innerWidth,innerHeight)}
+  requestAnimationFrame(()=>requestAnimationFrame(tocar));
+},60);
 })();
 </script>
 </body>
